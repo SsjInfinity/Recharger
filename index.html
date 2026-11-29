@@ -1172,6 +1172,72 @@
   .war-towers{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
   .war-towers .war-unit-btn{ flex:none; flex-direction:column; gap:2px; padding:8px 4px; }
 
+
+  /* ---------- Unity: Spooky Skeleton ---------- */
+  #playModal .modal.wide-game{ width:min(96vw, 980px); }
+  .unity-wrap{
+    width:100%;
+    aspect-ratio:16/10;
+    background:#000;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(0,240,255,0.25);
+  }
+  .unity-wrap iframe{ width:100%; height:100%; border:0; display:block; }
+
+  /* ---------- Stickman Fight (Goku vs. Goku Black) ---------- */
+  .fight-hud2{ display:flex; gap:10px; width:100%; }
+  .fh-side{ flex:1; min-width:0; }
+  .fh-top{ display:flex; justify-content:space-between; gap:6px; font-size:0.74rem; font-weight:700; margin-bottom:2px; }
+  .fh-top span:last-child{ color:var(--amber); text-align:right; }
+  .fh-side .bar-outer{ height:10px; margin-bottom:3px; }
+  .fh-side .bar-outer.thin{ height:6px; }
+  .bar-inner.energy{ background:linear-gradient(90deg,#2f7bff,#9ad1ff); box-shadow:0 0 8px rgba(80,160,255,0.6); }
+  .fh-nums{ font-size:0.66rem; color:var(--text-dim); }
+  .fight-diff{
+    position:absolute; inset:0; z-index:3;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    background:rgba(4,2,10,0.9); border-radius:10px; text-align:center; padding:12px;
+  }
+  .fight-diff .fd-title{ font-family:'Orbitron',sans-serif; font-size:1.1rem; color:var(--cyan); text-shadow:0 0 10px rgba(0,240,255,0.5); }
+  .fight-diff .fd-hint{ color:var(--text-dim); font-size:0.8rem; }
+  .fight-diff .go-restart{ min-width:150px; margin:0; }
+  .fight-pad{ display:flex; justify-content:space-between; align-items:flex-end; width:100%; gap:8px; user-select:none; -webkit-user-select:none; }
+  .fp-left{ display:grid; grid-template-columns:repeat(3,44px); gap:5px; }
+  .fp-right{ display:grid; grid-template-columns:repeat(4,44px); gap:5px; }
+  .fp-btn{
+    width:44px; height:44px; border-radius:10px;
+    border:1px solid rgba(0,240,255,0.35); background:var(--panel-2); color:var(--cyan);
+    font-size:1.05rem; line-height:1; padding:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    touch-action:none; cursor:pointer;
+  }
+  .fp-btn small{ font-size:0.46rem; color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-weight:700; }
+  .fp-btn.on{ background:#241448; box-shadow:0 0 14px rgba(0,240,255,0.5); transform:scale(.95); }
+  .fp-btn.charge{ border-color:rgba(255,176,32,0.6); color:var(--amber); }
+  .fp-btn.off{ opacity:0.4; }
+  .fp-btn.ready{ border-color:var(--magenta); box-shadow:0 0 14px rgba(255,43,214,0.7); animation:warPulse 1s ease-in-out infinite; }
+
+
+  /* ---------- Neue Spiele: Pong, Minesweeper, Platformer, Shooter ---------- */
+  .game-list{ max-height:62vh; overflow-y:auto; }
+  .mode-row{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .mode-row .back-btn{ padding:5px 12px; font-size:0.85rem; }
+  .mode-row .back-btn.active{ border-color:var(--cyan); color:var(--cyan); background:rgba(0,240,255,0.1); }
+  .mine-grid{ display:grid; gap:2px; margin:0 auto; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+  .ms-cell{
+    aspect-ratio:1; min-width:0; padding:0; border-radius:4px;
+    border:1px solid rgba(0,240,255,0.25); background:var(--panel-2);
+    color:var(--text); font-family:'Orbitron',sans-serif; font-weight:800; font-size:0.8rem;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .ms-cell:hover{ background:#241448; }
+  .ms-cell.open{ background:#0b0618; border-color:rgba(255,255,255,0.06); cursor:default; }
+  .ms-cell.boom{ background:rgba(255,56,96,0.45); }
+  .ms-cell[data-n="1"]{ color:#4aa8ff; } .ms-cell[data-n="2"]{ color:#6bf59a; } .ms-cell[data-n="3"]{ color:#ff6b86; }
+  .ms-cell[data-n="4"]{ color:#c084fc; } .ms-cell[data-n="5"]{ color:#ffb020; } .ms-cell[data-n="6"]{ color:#00f0ff; }
+  .ms-cell[data-n="7"]{ color:#fff; } .ms-cell[data-n="8"]{ color:#9a90c4; }
+
 </style>
 </head>
 <body>
@@ -1361,6 +1427,11 @@
       <button data-game="merge"><span class="g-icon">🍉</span> Fruit Merge</button>
       <button data-game="drop"><span class="g-icon">🧺</span> Fruit Drop</button>
       <button data-game="war"><span class="g-icon">⚔️</span> War of Stickmen</button>
+      <button data-game="pong"><span class="g-icon">🏓</span> Pong</button>
+      <button data-game="mine"><span class="g-icon">💣</span> Minesweeper</button>
+      <button data-game="plat"><span class="g-icon">🏃</span> Platformer</button>
+      <button data-game="shoot"><span class="g-icon">🚀</span> Space Shooter</button>
+      <button data-game="spooky"><span class="g-icon">💀</span> Spooky Skeleton</button>
     </div>
     <div class="guest-note" id="guestNote">Gast-Modus: Highscores werden nicht gespeichert und erscheinen nicht in der Rangliste. Melde dich an, um deinen Stand zu behalten.</div>
   </div>
@@ -1436,6 +1507,10 @@
       <option value="blast">🧱 Tetris — Punkte</option>
       <option value="merge">🍉 Fruit Merge — Punkte</option>
       <option value="drop">🧺 Fruit Drop — Punkte</option>
+      <option value="pong">🏓 Pong — Punkte</option>
+      <option value="mine">💣 Minesweeper — Punkte</option>
+      <option value="plat">🏃 Platformer — Punkte</option>
+      <option value="shoot">🚀 Space Shooter — Punkte</option>
       <option value="war">⚔️ War of Stickmen — Level</option>
     </select>
     <div class="rank-list" id="rankList"></div>
@@ -1522,7 +1597,7 @@ function maybeUpdateHighscore(key, val){
 }
 
 /* ---------------- Rangliste ---------------- */
-const RANK_UNITS = { snake:'Pkt.', fight:'Siege', blast:'Pkt.', merge:'Pkt.', drop:'Pkt.', war:'Level' };
+const RANK_UNITS = { snake:'Pkt.', fight:'Siege', blast:'Pkt.', merge:'Pkt.', drop:'Pkt.', war:'Level', pong:'Pkt.', mine:'Pkt.', plat:'Pkt.', shoot:'Pkt.' };
 function renderRank(){
   const game = document.getElementById('rankGameSelect').value;
   const list = document.getElementById('rankList');
@@ -2188,12 +2263,18 @@ const titles = {
   blast:'Tetris',
   merge:'Fruit Merge',
   war:'War of Stickmen',
-  drop:'Fruit Drop'
+  drop:'Fruit Drop',
+  spooky:'Spooky Skeleton',
+  pong:'Pong',
+  mine:'Minesweeper',
+  plat:'Platformer',
+  shoot:'Space Shooter'
 };
 
 function openGame(key){
   currentGameKey = key;
   gamePaused = false;
+  document.querySelector('#playModal .modal').classList.toggle('wide-game', key === 'spooky');
   document.getElementById('playTitle').textContent = titles[key];
   const area = document.getElementById('gameArea');
   area.innerHTML = '';
@@ -2204,6 +2285,11 @@ function openGame(key){
   if(key==='merge') currentStop = initMerge(area);
   if(key==='war') currentStop = initWar(area);
   if(key==='drop') currentStop = initDrop(area);
+  if(key==='spooky') currentStop = initSpooky(area);
+  if(key==='pong') currentStop = initPong(area);
+  if(key==='mine') currentStop = initMine(area);
+  if(key==='plat') currentStop = initPlat(area);
+  if(key==='shoot') currentStop = initShoot(area);
 }
 
 /* =================================================================
@@ -2441,210 +2527,723 @@ function initSnake(area){
    STICKMAN FIGHT (Laufen, Springen, Schlagen)
 ================================================================= */
 function initFight(area){
+  const VIEW_W = 560, VIEW_H = 260, WORLD_W = 1600, GROUND = 222;
+  const SC = 1.2;                         // Zeichenmaßstab (Figur ca. 62 px hoch — deutlich kleiner als vorher)
+  const MAX_SEP = 470;                    // so weit dürfen sich beide Kämpfer maximal voneinander entfernen
+  const LAST = 11;
+
+  // Verwandlungsleiter: Energie-Maximum, Leben, Schaden, Größe, Tempo, Ausweichen, Optik
+  const FORMS = [
+    { id:'base',  name:'Normal',                   maxE:180, hp:300,  dmg:1.0, size:1,   speed:1.00, hair:'#14141c', style:'spiky', gi:'#ff8a1f', belt:'#2a5bd7', aura:null },
+    { id:'kaio',  name:'Kaioken',                  maxE:210, hp:360,  dmg:1.3, size:1,   speed:1.08, hair:'#5a1d1a', style:'spiky', gi:'#d9362e', belt:'#1c1c26', aura:'#ff3b3b', auraSize:1.0 },
+    { id:'ape',   name:'Great Ape',                maxE:240, hp:460,  dmg:1.6, size:2.2, speed:0.70, ape:true,  aura:null },
+    { id:'ssj1',  name:'Super Saiyajin',           maxE:280, hp:540,  dmg:1.9, size:1,   speed:1.12, hair:'#ffd93a', style:'ssj',   gi:'#ff8a1f', belt:'#2a5bd7', aura:'#ffe45a', auraSize:1.1 },
+    { id:'ssj2',  name:'Super Saiyajin 2',         maxE:300, hp:620,  dmg:2.2, size:1,   speed:1.16, hair:'#ffe45a', style:'ssj',   gi:'#ff8a1f', belt:'#2a5bd7', aura:'#ffe45a', auraSize:1.2, bolt:'#8fe3ff' },
+    { id:'ssj3',  name:'Super Saiyajin 3',         maxE:340, hp:720,  dmg:2.6, size:1,   speed:1.18, hair:'#ffd93a', style:'ssj3',  gi:'#ff8a1f', belt:'#2a5bd7', aura:'#ffd93a', auraSize:1.35, bolt:'#8fe3ff' },
+    { id:'ssj4',  name:'Super Saiyajin 4',         maxE:380, hp:840,  dmg:3.0, size:1,   speed:1.20, hair:'#14141c', style:'wild',  gi:'#e8c04a', belt:'#c0392b', fur:'#c8443a', tail:true, aura:'#ff6a4a', auraSize:1.3 },
+    { id:'god',   name:'Super Saiyajin God',       maxE:400, hp:940,  dmg:3.4, size:1,   speed:1.22, hair:'#e6325c', style:'ssj',   gi:'#ff8a1f', belt:'#2a5bd7', aura:'#ff5a3a', auraSize:1.4 },
+    { id:'blue',  name:'Super Saiyajin Blue',      maxE:440, hp:1060, dmg:3.9, size:1,   speed:1.26, hair:'#53b8ff', style:'ssj',   gi:'#ff8a1f', belt:'#2a5bd7', aura:'#4aa8ff', auraSize:1.45 },
+    { id:'bluek', name:'Blue Kaioken',             maxE:480, hp:1180, dmg:4.4, size:1,   speed:1.30, hair:'#53b8ff', style:'ssj',   gi:'#d9362e', belt:'#1c1c26', aura:'#ff4a6a', auraSize:1.5, bolt:'#8fe3ff' },
+    { id:'ui1',   name:'Ultra Instinkt (Omen)',    maxE:520, hp:1320, dmg:5.0, size:1,   speed:1.34, hair:'#14141c', style:'ui',    gi:'#ff8a1f', belt:'#2a5bd7', aura:'#bcd9ff', auraSize:1.5, dodge:0.20 },
+    { id:'ui2',   name:'Meister Ultra Instinkt',   maxE:600, hp:1500, dmg:5.8, size:1,   speed:1.40, hair:'#e8eef9', style:'ui',    gi:'#ff8a1f', belt:'#2a5bd7', aura:'#dff3ff', auraSize:1.6, dodge:0.40 }
+  ];
+  // Gegner: Goku Black (dunkler Anzug, rosa Haare)
+  const BLACK = { gi:'#2b2833', belt:'#8d6ccf', hair:'#ff8fc0', boots:'#f1e9ff', skin:'#e9bfa0' };
+
+  const DIFFS = {
+    weak:   { label:'Schwach', react:0.55, blockP:0.15, chargeP:0.20, transformP:0.15, speed:0.80, atkP:0.35, kiP:0.15, kameP:0.10, genkiP:0.00, fly:false, hp:0.8,  dmg:0.7 },
+    mid:    { label:'Mittel',  react:0.32, blockP:0.40, chargeP:0.45, transformP:0.50, speed:0.95, atkP:0.55, kiP:0.30, kameP:0.25, genkiP:0.10, fly:false, hp:1.0,  dmg:1.0 },
+    strong: { label:'Stark',   react:0.16, blockP:0.60, chargeP:0.60, transformP:0.90, speed:1.10, atkP:0.80, kiP:0.40, kameP:0.40, genkiP:0.30, fly:true,  hp:1.25, dmg:1.2 }
+  };
+
   area.innerHTML = `
-    <div class="fight-bars">
-      <div class="bar-row">Du
-        <div class="bar-outer"><div class="bar-inner you" id="youBar" style="width:100%"></div></div>
+    <div class="fight-hud2">
+      <div class="fh-side">
+        <div class="fh-top"><span>Du · Goku</span><span id="fhFormP">Normal</span></div>
+        <div class="bar-outer"><div class="bar-inner you" id="fhHpP" style="width:100%"></div></div>
+        <div class="bar-outer thin"><div class="bar-inner energy" id="fhEnP" style="width:0%"></div></div>
+        <div class="fh-nums" id="fhNumP"></div>
       </div>
-      <div class="bar-row">Gegner
-        <div class="bar-outer"><div class="bar-inner foe" id="foeBar" style="width:100%"></div></div>
+      <div class="fh-side">
+        <div class="fh-top"><span>Goku Black</span><span id="fhFormE">Normal</span></div>
+        <div class="bar-outer"><div class="bar-inner foe" id="fhHpE" style="width:100%"></div></div>
+        <div class="bar-outer thin"><div class="bar-inner energy" id="fhEnE" style="width:0%"></div></div>
+        <div class="fh-nums" id="fhNumE"></div>
       </div>
     </div>
     <div class="score">🏆 Beste Serie: <span id="fightHigh">0</span> &nbsp;|&nbsp; Aktuelle Serie: <span id="fightStreak">0</span></div>
     <div class="game-stage" id="fightStage">
-      <canvas id="fightCanvas" width="360" height="200"></canvas>
-    </div>
-    <div class="hint" id="fightMsg">← → / A D Laufen · ↑ / W / Leertaste Springen · X Schlagen</div>
-    <div class="touch-controls">
-      <div class="touch-pad">
-        <button class="touch-btn" id="ftLeft">◀</button>
-        <button class="touch-btn" id="ftRight">▶</button>
+      <canvas id="fightCanvas" width="${VIEW_W}" height="${VIEW_H}"></canvas>
+      <div class="fight-diff" id="fightDiff">
+        <div class="fd-title">Gegner wählen</div>
+        <button class="go-restart" data-d="weak">😅 Schwach</button>
+        <button class="go-restart" data-d="mid">😠 Mittel</button>
+        <button class="go-restart" data-d="strong">😈 Stark</button>
+        <div class="fd-hint">Goku Black verwandelt sich ebenfalls!</div>
       </div>
-      <div class="touch-pad">
-        <button class="touch-btn" id="ftJump">⤒</button>
-        <button class="touch-btn action" id="ftPunch">👊</button>
+    </div>
+    <div class="hint" id="fightMsg">A/D laufen · W springen · S ducken · J Schlag · K Tritt · L Block · H laden · U Ki-Ball · I Kamehameha · O Genkidama · F fliegen · T verwandeln</div>
+    <div class="fight-pad">
+      <div class="fp-left">
+        <button class="fp-btn charge" data-hold="charge">⚡<small>Laden</small></button>
+        <button class="fp-btn" data-hold="up">▲</button>
+        <span></span>
+        <button class="fp-btn" data-hold="left">◀</button>
+        <button class="fp-btn" data-hold="down">▼</button>
+        <button class="fp-btn" data-hold="right">▶</button>
+      </div>
+      <div class="fp-right">
+        <button class="fp-btn" data-tap="punch">👊<small>Schlag</small></button>
+        <button class="fp-btn" data-tap="kick">🦵<small>Tritt</small></button>
+        <button class="fp-btn" data-hold="block">🛡️<small>Block</small></button>
+        <button class="fp-btn" data-tap="ki" id="fpKi">🔵<small>Ki 20</small></button>
+        <button class="fp-btn" data-tap="kame" id="fpKame">🌊<small>Kame 100</small></button>
+        <button class="fp-btn" data-tap="genki" id="fpGenki">🌍<small>Genki 180</small></button>
+        <button class="fp-btn" data-tap="fly">🛫<small>Fliegen</small></button>
+        <button class="fp-btn" data-tap="transform" id="fpTrans">✨<small>Verwandeln</small></button>
       </div>
     </div>
   `;
+
   const canvas = document.getElementById('fightCanvas');
   const ctx = canvas.getContext('2d');
-  const goOverlay = createGameOverOverlay(document.getElementById('fightStage'));
-  const groundY = 160;
-  const W = canvas.width;
-  const landscape = createLandscape(W, canvas.height, groundY);
-  let over = false, rafId, streak = 0;
+  const stage = document.getElementById('fightStage');
+  const goOverlay = createGameOverOverlay(stage);
+  const landscape = createLandscape(WORLD_W, VIEW_H, GROUND);
   const msg = document.getElementById('fightMsg');
-
+  const DEFAULT_MSG = msg.textContent;
   document.getElementById('fightHigh').textContent = getHighscore('fight');
 
-  const you = { x:60, y:groundY, vy:0, onGround:true, facing:1, hp:100, punchTimer:0, hitCooldown:0 };
-  const foe = { x:280, y:groundY, vy:0, onGround:true, facing:-1, hp:100, punchTimer:0, hitCooldown:0, aiTimer:0 };
+  let P, E, D, diffKey = 'mid', projs = [], booms = [], over = true, running = false, streak = 0;
+  let camX = 0, rafId, lastTime, hudTimer = 0, msgTimer = 0;
+  const pin = {};                          // Eingaben des Spielers
 
-  const keysDown = {};
-  const keyAlias = { a:'ArrowLeft', A:'ArrowLeft', d:'ArrowRight', D:'ArrowRight', w:'ArrowUp', W:'ArrowUp', s:'ArrowDown', S:'ArrowDown' };
-  function keyDown(e){
-    if(gamePaused) return;
-    const k = keyAlias[e.key] || e.key;
-    if(['ArrowLeft','ArrowRight','ArrowUp',' ','x','X'].includes(k)) e.preventDefault();
-    keysDown[k] = true;
-    if((k==='x'||k==='X') && !over) punch(you, foe);
+  /* ---------------- Kämpfer ---------------- */
+  function makeFighter(isPlayer, hpScale, dmgScale){
+    return { isPlayer, x:isPlayer?300:1300, y:GROUND, vx:0, vy:0, facing:isPlayer?1:-1,
+      form:0, hp:FORMS[0].hp*hpScale, energy:100, hpScale, dmgScale,
+      flying:false, crouch:false, block:false, charging:false, transforming:0,
+      atk:null, cast:0, kame:0, genki:0, stun:0, ko:false, dodgeFx:0, hit:0, anim:Math.random()*3,
+      beam:null, inp:{}, aiT:0, walk:0 };
   }
-  function keyUp(e){ const k = keyAlias[e.key] || e.key; keysDown[k] = false; }
-  document.addEventListener('keydown', keyDown);
-  document.addEventListener('keyup', keyUp);
+  const maxHpOf = f=>FORMS[f.form].hp * f.hpScale;
+  const maxEOf = f=>FORMS[f.form].maxE;
+  const altOf = f=>GROUND - f.y;
+  const sizeOf = f=>FORMS[f.form].size || 1;
 
-  /* Touch-Steuerung */
-  function bindHold(id, onDown, onUp){
-    const el = document.getElementById(id);
-    const start = e=>{ e.preventDefault(); onDown(); };
-    const end = e=>{ e.preventDefault(); if(onUp) onUp(); };
-    el.addEventListener('touchstart', start, {passive:false});
-    el.addEventListener('touchend', end, {passive:false});
-    el.addEventListener('touchcancel', end, {passive:false});
-    el.addEventListener('mousedown', start);
-    el.addEventListener('mouseup', end);
-    el.addEventListener('mouseleave', end);
-    return ()=>{
-      el.removeEventListener('touchstart', start);
-      el.removeEventListener('touchend', end);
-      el.removeEventListener('touchcancel', end);
-      el.removeEventListener('mousedown', start);
-      el.removeEventListener('mouseup', end);
-      el.removeEventListener('mouseleave', end);
-    };
+  function hurt(t, a, base, kind){
+    if(t.ko || t.transforming > 0) return false;
+    const F = FORMS[t.form];
+    if((kind==='melee' || kind==='ki') && F.dodge && Math.random() < F.dodge){ t.dodgeFx = 0.3; return false; }
+    let d = base * FORMS[a.form].dmg * a.dmgScale;
+    if(t.block) d *= (kind==='melee' ? 0.15 : kind==='genki' ? 0.6 : 0.4);
+    t.hp -= d;
+    t.hit = 0.16;
+    if(!t.block){
+      t.stun = kind==='melee' ? 0.16 : 0.35;
+      t.vx = a.facing * (kind==='melee' ? 130 : 240);
+      t.atk = null; t.kame = 0; t.genki = 0; t.cast = 0;
+    }
+    if(t.hp <= 0){ t.hp = 0; t.ko = true; endFight(!t.isPlayer); }
+    return true;
   }
-  const unbindFns = [];
-  unbindFns.push(bindHold('ftLeft', ()=>keysDown['ArrowLeft']=true, ()=>keysDown['ArrowLeft']=false));
-  unbindFns.push(bindHold('ftRight', ()=>keysDown['ArrowRight']=true, ()=>keysDown['ArrowRight']=false));
-  unbindFns.push(bindHold('ftJump', ()=>keysDown['ArrowUp']=true, ()=>keysDown['ArrowUp']=false));
-  unbindFns.push(bindHold('ftPunch', ()=>{ if(!over) punch(you, foe); }));
 
-  function punch(attacker, defender){
-    if(attacker.punchTimer>0) return;
-    attacker.punchTimer = 18;
-    const dist = Math.abs(attacker.x - defender.x);
-    const facingRight = attacker.facing===1 ? defender.x > attacker.x : defender.x < attacker.x;
-    if(dist < 55 && facingRight){
-      const dmg = 6 + Math.random()*6;
-      defender.hp = Math.max(0, defender.hp - dmg);
-      defender.hitCooldown = 8;
-      updateBars();
+  function doTransform(f){
+    // erlittener Schaden bleibt erhalten, Maximum und Schaden steigen
+    const lost = maxHpOf(f) - f.hp;
+    f.form++;
+    f.hp = Math.max(1, maxHpOf(f) - lost);
+    f.energy = Math.min(f.energy, maxEOf(f));
+    if(FORMS[f.form].ape){ f.flying = false; f.crouch = false; }
+    f.vy = 0;
+    if(f.isPlayer) flash('Verwandlung: ' + FORMS[f.form].name + '!');
+    else flash('Goku Black verwandelt sich: ' + FORMS[f.form].name + '!');
+  }
+  function flash(t){ msg.textContent = t; msgTimer = 2.6; }
+
+  function startAttack(f, kind){
+    const air = altOf(f) > 8;
+    const level = f.crouch ? 'low' : (air ? 'air' : (kind==='punch' ? 'high' : 'mid'));
+    const s = sizeOf(f);
+    f.atk = kind === 'punch'
+      ? { kind, level, t:0, hitAt:0.09, dur:0.26, base:8,  reach:38*s, done:false }
+      : { kind, level, t:0, hitAt:0.15, dur:0.40, base:12, reach:46*s, done:false };
+    f.vx += f.facing * 40;
+  }
+  function attackHits(a, d, atk){
+    const dx = (d.x - a.x) * a.facing;
+    if(dx < -6 || dx > atk.reach + 8*sizeOf(d)) return false;
+    const altA = altOf(a), altD = altOf(d);
+    if(altA > 8 || altD > 8) return Math.abs(altA - altD) <= 40;
+    if(d.crouch && atk.level === 'high') return false;           // Schlag im Stehen geht über Geduckte hinweg
+    return true;
+  }
+
+  function fireKi(f, opp){
+    const s = sizeOf(f);
+    const sx = f.x + f.facing*16*s, sy = f.y - 30*SC*s - (f.flying ? 0 : 0);
+    let tx = opp.x, ty = opp.y - 28*SC*sizeOf(opp);
+    let dx = tx - sx, dy = ty - sy; const L = Math.hypot(dx,dy) || 1;
+    if(dx*f.facing < 0){ dx = f.facing; dy = 0; }            // nie nach hinten schießen
+    projs.push({ type:'ki', owner:f, x:sx, y:sy, vx:dx/L*340, vy:dy/L*340, life:2.2 });
+  }
+  function fireKame(f, opp){
+    f.beam = { t:0.55, hit:false };
+    const s = sizeOf(f);
+    const bx = (opp.x - f.x) * f.facing;
+    const by = (opp.y - 28*SC*sizeOf(opp)) - (f.y - 30*SC*s);
+    if(bx > 10 && bx < 460 && Math.abs(by) < 26) hurt(opp, f, 85, 'kame');
+  }
+  function throwGenki(f, opp){
+    projs.push({ type:'genki', owner:f, x:f.x, y:f.y - 80*sizeOf(f) - 36, tx:opp.x, ty:GROUND - 14, life:3 });
+  }
+
+  /* ---------------- Physik und Aktionen eines Kämpfers ---------------- */
+  function step(f, o, dt){
+    f.anim += dt;
+    if(f.dodgeFx > 0) f.dodgeFx -= dt;
+    if(f.hit > 0) f.hit -= dt;
+    const inp = f.inp, F = FORMS[f.form];
+    const edge = k=>{ const v = inp[k+'Pressed']; inp[k+'Pressed'] = false; return v; };
+    const pressed = { up:edge('up'), punch:edge('punch'), kick:edge('kick'), ki:edge('ki'), kame:edge('kame'), genki:edge('genki'), transform:edge('transform'), fly:edge('fly') };
+
+    if(f.ko){ physics(f, dt, false); return; }
+    if(f.transforming > 0){
+      f.transforming -= dt;
+      f.block = false; f.charging = false;
+      if(f.transforming <= 0) doTransform(f);
+      physics(f, dt, false); return;
+    }
+    if(f.stun > 0){ f.stun -= dt; physics(f, dt, false); return; }
+
+    // Gegner anschauen
+    if(!f.atk) f.facing = (o.x >= f.x ? 1 : -1);
+
+    // laufende Aktionen
+    if(f.atk){
+      f.atk.t += dt;
+      if(!f.atk.done && f.atk.t >= f.atk.hitAt){
+        f.atk.done = true;
+        if(attackHits(f, o, f.atk)) hurt(o, f, f.atk.base, 'melee');
+      }
+      if(f.atk.t >= f.atk.dur) f.atk = null;
+    }
+    if(f.cast > 0) f.cast -= dt;
+    if(f.beam){ f.beam.t -= dt; if(f.beam.t <= 0) f.beam = null; }
+    if(f.kame > 0){ f.kame -= dt; if(f.kame <= 0) fireKame(f, o); }
+    if(f.genki > 0){ f.genki -= dt; if(f.genki <= 0){ throwGenki(f, o); f.cast = 0.3; } }
+    const busy = f.atk || f.cast > 0 || f.kame > 0 || f.genki > 0 || f.beam;
+
+    // Block / Laden
+    f.block = !!inp.block && !busy;
+    f.charging = !!inp.charge && !busy && !f.block;
+    if(f.charging) f.energy = Math.min(maxEOf(f), f.energy + 55*dt);
+    else f.energy = Math.min(maxEOf(f), f.energy + 3*dt);
+
+    // Verwandeln (nur mit voller Energie)
+    if(pressed.transform && !busy && f.form < LAST && f.energy >= maxEOf(f) - 0.5){
+      f.transforming = 1.1; f.energy = maxEOf(f);
+    }
+
+    // Fliegen
+    if(pressed.fly && !F.ape){
+      f.flying = !f.flying;
+      if(f.flying) f.vy = -140;
+    }
+    if(F.ape) f.flying = false;
+
+    const alt = altOf(f);
+    const onGround = alt <= 1 && !f.flying;
+    const lock = f.block || f.charging || f.kame > 0 || f.genki > 0;
+    f.crouch = !!inp.down && onGround && !lock && !f.atk;
+
+    // Bewegung
+    const sp = 150 * F.speed * (f.isPlayer ? 1 : (D ? D.speed : 1)) * (f.atk ? 0.5 : 1);
+    let mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    if(lock || f.crouch) mx = 0;
+    f.walk += Math.abs(mx) * dt * 9;
+    f.vx += (mx*sp - f.vx) * Math.min(1, dt*12);
+
+    if(f.flying){
+      let my = (inp.down ? 1 : 0) - (inp.up ? 1 : 0);
+      if(lock) my = 0;
+      f.vy += (my*130*F.speed - f.vy) * Math.min(1, dt*8);
+      if(alt <= 1 && my > 0){ f.flying = false; f.vy = 0; }
+    } else if((inp.up || pressed.up) && onGround && !lock && !f.atk){
+      f.vy = -430;                                    // Sprung (auch bei ganz kurzem Tastendruck)
+    }
+
+    // Angriffe
+    if(!busy && !f.block && !f.charging){
+      if(pressed.punch) startAttack(f, 'punch');
+      else if(pressed.kick) startAttack(f, 'kick');
+      else if(pressed.ki && f.energy >= 20){ f.energy -= 20; fireKi(f, o); f.cast = 0.22; }
+      else if(pressed.kame && f.energy >= 100){ f.energy -= 100; f.kame = 0.6; }
+      else if(pressed.genki && f.energy >= 180){ f.energy -= 180; f.genki = 1.8; if(f.isPlayer) flash('Genkidama! Die Energie sammelt sich …'); }
+    }
+    physics(f, dt, f.flying);
+  }
+  function physics(f, dt, flying){
+    if(!flying) f.vy += 1100*dt;
+    f.x += f.vx*dt; f.y += f.vy*dt;
+    if(f.y >= GROUND){ f.y = GROUND; if(f.vy > 0) f.vy = 0; }
+    if(f.y < 40){ f.y = 40; if(f.vy < 0) f.vy = 0; }
+    f.x = Math.max(30, Math.min(WORLD_W-30, f.x));
+    if(f.stun > 0 || f.ko) f.vx *= Math.pow(0.02, dt);
+  }
+
+  /* ---------------- Projektile ---------------- */
+  function updateProjs(dt){
+    for(const p of projs){
+      p.life -= dt;
+      const target = p.owner === P ? E : P;
+      if(p.type === 'ki'){
+        p.x += p.vx*dt; p.y += p.vy*dt;
+        const cy = target.y - 28*SC*sizeOf(target);
+        if(!target.ko && Math.hypot(target.x - p.x, cy - p.y) < 16*sizeOf(target)+6){
+          hurt(target, p.owner, 22, 'ki'); p.life = 0;
+          booms.push({ x:p.x, y:p.y, r:14, t:0.2, col:'#9fd8ff' });
+        }
+      } else {                                           // Genkidama
+        const dx = p.tx - p.x, dy = p.ty - p.y, L = Math.hypot(dx,dy);
+        if(L < 12){
+          p.life = 0;
+          booms.push({ x:p.tx, y:p.ty, r:120, t:0.5, col:'#bfe8ff' });
+          if(!target.ko && Math.abs(target.x - p.tx) < 120) hurt(target, p.owner, 190, 'genki');
+        } else { p.x += dx/L*320*dt; p.y += dy/L*320*dt; }
+      }
+    }
+    projs = projs.filter(p=>p.life > 0);
+    booms.forEach(b=>{ b.t -= dt; });
+    booms = booms.filter(b=>b.t > 0);
+  }
+
+  /* ---------------- Gegner-KI (Goku Black) ---------------- */
+  function aiThink(e, p){
+    const inp = { left:false, right:false, up:false, down:false, block:false, charge:false };
+    e.inp = Object.assign(e.inp, inp);
+    if(e.ko || e.stun > 0 || e.transforming > 0) return;
+    const dx = p.x - e.x, dist = Math.abs(dx), dirx = Math.sign(dx);
+    const reach = 46 * sizeOf(e);
+    const full = e.energy >= maxEOf(e) - 0.5;
+    const go = k=>{ if(dirx > 0) e.inp.right = true; else e.inp.left = true; };
+    const away = ()=>{ if(dirx > 0) e.inp.left = true; else e.inp.right = true; };
+
+    if(full && e.form < LAST && Math.random() < D.transformP){ e.inp.transformPressed = true; return; }
+    if(D.fly && !FORMS[e.form].ape){
+      if(altOf(p) > 40 && !e.flying) e.inp.flyPressed = true;
+      else if(altOf(p) < 8 && e.flying && altOf(e) < 60) e.inp.flyPressed = true;
+    }
+    if(e.flying){                                                    // Höhe an den Spieler anpassen
+      const dy = (p.y - e.y);
+      if(dy < -14) e.inp.up = true; else if(dy > 14) e.inp.down = true;
+    }
+    // Blocken, wenn der Spieler gerade zuschlägt
+    if((p.atk || p.kame > 0) && dist < reach + 60 && Math.random() < D.blockP){ e.inp.block = true; return; }
+    // Aufladen, wenn weit weg und Energie knapp
+    if(e.energy < maxEOf(e)*0.45 && dist > 240 && Math.random() < D.chargeP){ e.inp.charge = true; return; }
+
+    if(dist <= reach){
+      if(Math.random() < D.atkP){
+        const r = Math.random();
+        if(r < 0.35) e.inp.punchPressed = true;
+        else if(r < 0.65) e.inp.kickPressed = true;
+        else if(r < 0.80 && D.fly){ e.inp.down = true; e.inp.kickPressed = true; }         // Tritt im Ducken
+        else if(r < 0.9 && e.energy >= 20) e.inp.kiPressed = true;
+        else e.inp.punchPressed = true;
+      } else if(Math.random() < 0.3){ away(); }
+    } else if(dist < 260){
+      if(Math.random() < 0.55) go();
+      if(Math.random() < D.kiP*0.5 && e.energy >= 20) e.inp.kiPressed = true;
+      if(!e.flying && Math.random() < 0.08) e.inp.up = true;
+      if(e.energy >= 100 && Math.random() < D.kameP*0.5 && dist > 120 && dist < 380) e.inp.kamePressed = true;
+    } else {
+      if(Math.random() < 0.7) go();
+      if(Math.random() < D.kiP && e.energy >= 20) e.inp.kiPressed = true;
+      else if(e.energy >= 100 && Math.random() < D.kameP) e.inp.kamePressed = true;
+      else if(e.energy >= 180 && Math.random() < D.genkiP) e.inp.genkiPressed = true;
     }
   }
 
-  function updateBars(){
-    document.getElementById('youBar').style.width = you.hp+'%';
-    document.getElementById('foeBar').style.width = foe.hp+'%';
-    if(you.hp<=0 || foe.hp<=0) endFight();
+  /* ---------------- Zeichnen ---------------- */
+  function pose(f){
+    const t = f.anim, s = Math.sin(t*3);
+    let J = { head:[0,-44+s*0.6], neck:[0,-37+s*0.6], hip:[0,-21], handF:[9,-30], handB:[3,-27], footF:[5,0], footB:[-5,0] };
+    const moving = Math.abs(f.vx) > 25;
+    const air = altOf(f) > 6;
+    if(f.transforming > 0){
+      const w = Math.sin(t*30)*1.5;
+      J = { head:[0,-45], neck:[0,-38], hip:[0,-21], handF:[15+w,-42], handB:[-15-w,-42], footF:[8,0], footB:[-8,0] };
+    } else if(f.hit > 0 || f.stun > 0){
+      J = { head:[-5,-43], neck:[-2,-37], hip:[0,-21], handF:[-4,-24], handB:[-10,-28], footF:[6,0], footB:[-6,0] };
+    } else if(f.genki > 0){
+      J = { head:[0,-44], neck:[0,-37], hip:[0,-21], handF:[5,-64], handB:[-5,-64], footF:[7,0], footB:[-7,0] };
+    } else if(f.kame > 0){
+      J = { head:[-1,-43], neck:[-2,-37], hip:[0,-21], handF:[-6,-30], handB:[-9,-32], footF:[9,0], footB:[-8,0] };
+    } else if(f.beam){
+      J = { head:[2,-44], neck:[1,-37], hip:[-1,-21], handF:[24,-33], handB:[21,-35], footF:[9,0], footB:[-8,0] };
+    } else if(f.charging){
+      const sh = Math.sin(t*25)*0.8;
+      J = { head:[2,-38], neck:[1,-31], hip:[0,-17], handF:[5,-18+sh], handB:[-5,-18-sh], footF:[9,0], footB:[-9,0] };
+    } else if(f.block){
+      J = { head:[0,-44], neck:[0,-37], hip:[0,-21], handF:[10,-42], handB:[12,-37], footF:[7,0], footB:[-6,0] };
+    } else if(f.atk){
+      const k = Math.sin(Math.PI*Math.min(1, f.atk.t/f.atk.dur));
+      const crouch = f.crouch;
+      J = crouch ? { head:[3,-31], neck:[2,-25], hip:[0,-14], footF:[9,0], footB:[-9,0] }
+         : air   ? { head:[1,-44], neck:[0,-37], hip:[0,-21], footF:[5,-12], footB:[-3,-15] }
+         :         { head:[1,-44], neck:[0,-37], hip:[0,-21], footF:[5,0], footB:[-5,0] };
+      if(f.atk.kind === 'punch'){
+        const hy = crouch ? -14 : (air ? -32 : -36);
+        J.handF = [8+22*k, hy]; J.handB = [3, hy+3];
+      } else {
+        J.footF = [8+24*k, crouch ? -5 : (air ? -12-10*k : -22*k)];
+        J.handF = [9,-32]; J.handB = [-3,-28];
+        J.head = [J.head[0]-2*k, J.head[1]];
+      }
+    } else if(f.flying){
+      J = { head:[9,-38], neck:[6,-33], hip:[0,-22], handF:[moving?20:18,-35], handB:[-4,-28], footF:[-9,-17], footB:[-14,-21] };
+    } else if(f.crouch){
+      J = { head:[3,-31], neck:[2,-25], hip:[0,-14], handF:[9,-25], handB:[4,-22], footF:[9,0], footB:[-9,0] };
+    } else if(air){
+      J = { head:[1,-44], neck:[0,-37], hip:[0,-21], handF:[10,-42], handB:[-7,-34], footF:[5,-12], footB:[-3,-16] };
+    } else if(moving){
+      const w = f.walk;
+      J.footF = [6*Math.sin(w), -Math.max(0, Math.cos(w))*5];
+      J.footB = [-6*Math.sin(w), -Math.max(0, -Math.cos(w))*5];
+      J.handF = [8-5*Math.sin(w), -28]; J.handB = [3+5*Math.sin(w), -27];
+    }
+    return J;
   }
-  function endFight(){
-    over = true;
-    const won = foe.hp<=0 && you.hp>0;
-    if(won){
+  function hairPts(style, h){
+    const base = [[-6,2],[-13,-4],[-8,-4],[-14,-11],[-6,-9],[-8,-17],[-1,-11],[2,-19],[5,-10],[11,-15],[8,-5],[13,-4],[7,3]];
+    const k = style==='ssj' ? 1.22 : style==='ssj3' ? 1.3 : style==='wild' ? 1.38 : style==='ui' ? 1.12 : 1;
+    return base.map(p=>[h[0]+p[0]*k, h[1]+p[1]*k]);
+  }
+  const mid2 = (a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+
+  function drawGoku(f, F, J, pass){
+    const isP = f.isPlayer, out = pass === 0;
+    const outC = f.hit > 0 ? '#ff5050' : '#ffffff';
+    const skin = isP ? '#f2c9a0' : BLACK.skin;
+    const top = isP ? (F.fur || F.gi) : BLACK.gi;
+    const pants = isP ? F.gi : BLACK.gi;
+    const belt = isP ? F.belt : BLACK.belt;
+    const boots = isP ? '#1f2a6b' : BLACK.boots;
+    const hair = isP ? F.hair : BLACK.hair;
+    const limb = (a,b,w,col)=>{ ctx.strokeStyle = out ? outC : col; ctx.lineWidth = out ? w+2.8 : w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); };
+    const blob = (c,rx,ry,col)=>{ ctx.fillStyle = out ? outC : col; ctx.beginPath(); ctx.ellipse(c[0],c[1], rx+(out?1.5:0), ry+(out?1.5:0), 0, 0, Math.PI*2); ctx.fill(); };
+    const poly = (pts,col)=>{ ctx.fillStyle = out ? outC : col; ctx.strokeStyle = out ? outC : col; ctx.lineWidth = out ? 2.8 : 0.6; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach((p,i)=>i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+    const sh = [J.neck[0], J.neck[1]+3];
+
+    if(F.style === 'ssj3'){                                      // lange Haare hängen den Rücken hinab
+      const h = J.head;
+      poly([[h[0]-6,h[1]],[h[0]-16,h[1]+14],[h[0]-19,h[1]+38],[h[0]-12,h[1]+58],[h[0]-5,h[1]+40],[h[0]-2,h[1]+14]], hair);
+    }
+    if(F.tail && isP){                                           // SSJ4: Schwanz
+      ctx.strokeStyle = out ? outC : F.fur; ctx.lineWidth = out ? 5.8 : 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(J.hip[0]-2, J.hip[1]); ctx.quadraticCurveTo(J.hip[0]-22, J.hip[1]+6, J.hip[0]-20, J.hip[1]-14); ctx.stroke();
+    }
+    limb(sh, J.handB, 4.2, skin);                                // hinterer Arm
+    if(!out) limb(sh, mid2(sh,J.handB,0.38), 6.2, top);          // Ärmel
+    limb(J.hip, J.footB, 6.6, pants); blob([J.footB[0]+1.5, J.footB[1]-1.5], 4.8, 3, boots);
+    limb(J.hip, J.footF, 6.6, pants); blob([J.footF[0]+1.5, J.footF[1]-1.5], 4.8, 3, boots);
+    limb(J.neck, J.hip, 9.4, top);                               // Rumpf
+    limb([J.hip[0]-4.6, J.hip[1]-1.5], [J.hip[0]+4.6, J.hip[1]-1.5], 3.4, belt);   // Gürtel
+    limb(sh, J.handF, 4.2, skin);                                // vorderer Arm
+    if(!out){
+      limb(sh, mid2(sh,J.handF,0.38), 6.2, top);
+      blob(mid2(sh,J.handF,0.86), 2.7, 2.7, belt);               // Armband
+    }
+    blob(J.handF, 3, 3, skin);
+    blob(J.head, 6.5, 6.7, skin);                                // Kopf (gesichtslos wie in der Vorlage)
+    poly(hairPts(F.style, J.head), hair);
+    if(F.style==='ssj' || F.style==='ssj3' || F.style==='wild'){
+      const h = J.head; poly([[h[0]+4,h[1]-6],[h[0]+11,h[1]-1],[h[0]+3,h[1]]], hair);   // Haarsträhne in der Stirn
+    }
+  }
+
+  function drawApe(f, pass){
+    const out = pass === 0, outC = f.hit > 0 ? '#ff5050' : '#ffffff';
+    const col = f.isPlayer ? '#4a3326' : '#3b2a45', belly = f.isPlayer ? '#6b4a37' : '#58406a';
+    const bob = Math.sin(f.anim*3)*0.8;
+    let armF = [16,-12], armB = [-14,-12], footF = [7,0], footB = [-7,0];
+    if(f.atk){
+      const k = Math.sin(Math.PI*Math.min(1, f.atk.t/f.atk.dur));
+      if(f.atk.kind === 'punch') armF = [16+24*k, -12-30*k]; else footF = [7+20*k, -16*k];
+    }
+    if(f.block){ armF = [10,-48]; armB = [6,-44]; }
+    if(f.hit > 0 || f.stun > 0){ armF = [-4,-30]; armB = [-14,-26]; }
+    const limb = (a,b,w,c)=>{ ctx.strokeStyle = out ? outC : c; ctx.lineWidth = out ? w+2.8 : w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); };
+    const blob = (c,rx,ry,cc)=>{ ctx.fillStyle = out ? outC : cc; ctx.beginPath(); ctx.ellipse(c[0],c[1], rx+(out?1.5:0), ry+(out?1.5:0), 0, 0, Math.PI*2); ctx.fill(); };
+    limb([-8,-24], footB, 10, col); limb([8,-24], footF, 10, col);
+    blob([0,-36+bob], 15, 19, col);
+    if(!out) blob([2,-34+bob], 9, 13, belly);
+    limb([-9,-46+bob], armB, 8, col); blob(armB, 5, 5, col);
+    limb([10,-46+bob], armF, 8, col); blob(armF, 5.5, 5.5, col);
+    blob([5,-60+bob], 9.5, 9, col);
+    blob([12,-58+bob], 5.5, 4.5, belly);
+    if(!out){
+      ctx.fillStyle = '#ff2a2a'; ctx.beginPath(); ctx.arc(8,-62+bob, 1.9, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(10,-54+bob,1.6,2.2); ctx.fillRect(13.5,-54+bob,1.6,2.2);   // Zähne
+    }
+  }
+
+  function flamePoly(size, t, scale){
+    const N = 16, pts = [];
+    for(let i=0;i<=N;i++){
+      const u = i/N, x = (-19+38*u)*size*scale;
+      const dome = Math.pow(Math.sin(Math.PI*u), 0.55);          // runde Kuppel statt spitzem Kegel
+      const hh = (50*dome + 4)*size*scale;
+      const j = (i%2 ? -1 : 1) * (2.5 + 2*Math.sin(t*11 + i)) * (dome > 0.2 ? 1 : 0.2);
+      pts.push([x, -(hh + j)]);
+    }
+    ctx.beginPath(); ctx.moveTo(-19*size*scale, 0);
+    pts.forEach(p=>ctx.lineTo(p[0],p[1]));
+    ctx.lineTo(19*size*scale, 0); ctx.closePath(); ctx.fill();
+  }
+  function drawAura(f, F){
+    const charging = f.charging || f.transforming > 0 || f.genki > 0 || f.kame > 0;
+    let col = F.aura, size = F.auraSize || 1;
+    if(!col && !charging) return;
+    if(charging){ col = col || '#cfe6ff'; size = Math.max(size, 1.1) * (f.transforming > 0 ? 1.6 : 1.15); }
+    ctx.save();
+    ctx.globalAlpha = 0.30 + 0.12*Math.sin(f.anim*11);
+    ctx.fillStyle = col; flamePoly(size, f.anim, 1);
+    ctx.globalAlpha = 0.28; ctx.fillStyle = '#ffffff'; flamePoly(size, f.anim+1, 0.6);
+    ctx.restore();
+  }
+  function drawBolts(f, F){
+    if(!F.bolt && !(f.transforming > 0)) return;
+    const rnd = seededRandom(Math.floor(f.anim*14)*7 + f.form*3 + (f.isPlayer ? 1 : 2));
+    ctx.strokeStyle = F.bolt || '#fff2a0'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for(let i=0;i<3;i++){
+      let x = (rnd()*2-1)*18, y = -8 - rnd()*52;
+      ctx.moveTo(x,y);
+      for(let k=0;k<3;k++){ x += (rnd()*2-1)*9; y += (rnd()*2-1)*9; ctx.lineTo(x,y); }
+    }
+    ctx.stroke();
+  }
+
+  function drawFighter(f, ghost){
+    const F = FORMS[f.form], sz = F.size || 1, sc = SC*sz;
+    ctx.save();
+    ctx.translate(f.x - camX + (ghost||0), f.y);
+    if(ghost) ctx.globalAlpha = 0.28;
+    if(f.ko) ctx.rotate(-f.facing*Math.PI/2*0.98);
+    ctx.scale(f.facing*sc, sc);
+    if(!ghost) drawAura(f, F);
+    const J = F.ape ? null : pose(f);
+    for(let pass=0; pass<2; pass++){
+      if(F.ape) drawApe(f, pass); else drawGoku(f, F, J, pass);
+    }
+    if(!ghost) drawBolts(f, F);
+    ctx.restore();
+  }
+
+  function drawFx(){
+    // Schatten
+    [P,E].forEach(f=>{
+      const k = Math.max(0.35, 1 - altOf(f)/220), sz = sizeOf(f);
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath(); ctx.ellipse(f.x - camX, GROUND+2, 14*SC*sz*k*0.8, 3.5, 0, 0, Math.PI*2); ctx.fill();
+    });
+    // Aufladende Kugeln
+    [P,E].forEach(f=>{
+      const sz = sizeOf(f);
+      if(f.kame > 0){
+        const r = 4 + 10*(1 - f.kame/0.6);
+        ctx.fillStyle = 'rgba(140,210,255,0.55)'; ctx.beginPath(); ctx.arc(f.x - camX - f.facing*8, f.y - 32*SC*sz, r+4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#e8f6ff'; ctx.beginPath(); ctx.arc(f.x - camX - f.facing*8, f.y - 32*SC*sz, r, 0, Math.PI*2); ctx.fill();
+      }
+      if(f.genki > 0){
+        const r = 6 + 30*(1 - f.genki/1.8), cy = f.y - 80*sz - r;
+        ctx.fillStyle = 'rgba(150,215,255,0.35)'; ctx.beginPath(); ctx.arc(f.x - camX, cy, r+8, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(225,245,255,0.95)'; ctx.beginPath(); ctx.arc(f.x - camX, cy, r, 0, Math.PI*2); ctx.fill();
+      }
+      if(f.beam){
+        const a = Math.min(1, f.beam.t/0.55);
+        const x0 = f.x - camX + f.facing*14*sz, y0 = f.y - 32*SC*sz;
+        ctx.save(); ctx.globalAlpha = 0.35 + 0.5*a;
+        ctx.fillStyle = '#6ab8ff'; ctx.fillRect(f.facing > 0 ? x0 : x0-460, y0-11, 460, 22);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(f.facing > 0 ? x0 : x0-460, y0-5, 460, 10);
+        ctx.restore();
+      }
+    });
+    // Projektile
+    projs.forEach(p=>{
+      if(p.type === 'ki'){
+        ctx.fillStyle = 'rgba(120,200,255,0.45)'; ctx.beginPath(); ctx.arc(p.x - camX, p.y, 11, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#eaf7ff'; ctx.beginPath(); ctx.arc(p.x - camX, p.y, 6, 0, Math.PI*2); ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(150,215,255,0.35)'; ctx.beginPath(); ctx.arc(p.x - camX, p.y, 44, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(225,245,255,0.95)'; ctx.beginPath(); ctx.arc(p.x - camX, p.y, 36, 0, Math.PI*2); ctx.fill();
+      }
+    });
+    booms.forEach(b=>{
+      ctx.save(); ctx.globalAlpha = Math.max(0, b.t*2);
+      ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x - camX, b.y, b.r*(1.3 - b.t), 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    });
+  }
+  function draw(){
+    ctx.drawImage(landscape, Math.round(camX), 0, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
+    if(!P) return;
+    drawFx();
+    [E,P].forEach(f=>{
+      if(f.dodgeFx > 0){ drawFighter(f, -16); drawFighter(f, 16); }
+      drawFighter(f);
+    });
+    if(over){ ctx.fillStyle = 'rgba(5,12,30,0.35)'; ctx.fillRect(0,0,VIEW_W,VIEW_H); }
+  }
+
+  /* ---------------- Anzeige (HUD) ---------------- */
+  const $ = id=>document.getElementById(id);
+  function updateHud(){
+    if(!P) return;
+    const side = (f, hp, en, num, form)=>{
+      $(hp).style.width = Math.max(0, f.hp/maxHpOf(f)*100) + '%';
+      $(en).style.width = Math.max(0, f.energy/maxEOf(f)*100) + '%';
+      $(num).textContent = `${Math.ceil(f.hp)} / ${Math.round(maxHpOf(f))} · ⚡ ${Math.floor(f.energy)}/${maxEOf(f)}`;
+      $(form).textContent = FORMS[f.form].name;
+    };
+    side(P,'fhHpP','fhEnP','fhNumP','fhFormP');
+    side(E,'fhHpE','fhEnE','fhNumE','fhFormE');
+    $('fpKi').classList.toggle('off', P.energy < 20);
+    $('fpKame').classList.toggle('off', P.energy < 100);
+    $('fpGenki').classList.toggle('off', P.energy < 180);
+    $('fpTrans').classList.toggle('ready', P.form < LAST && P.energy >= maxEOf(P) - 0.5);
+  }
+
+  /* ---------------- Ablauf ---------------- */
+  let endTimer = null;
+  function showDiff(){
+    running = false;
+    goOverlay.hide();
+    $('fightDiff').style.display = 'flex';
+  }
+  function startFight(){
+    D = DIFFS[diffKey];
+    P = makeFighter(true, 1, 1);
+    E = makeFighter(false, D.hp, D.dmg);
+    Object.keys(pin).forEach(k=>{ pin[k] = false; });
+    P.inp = pin;
+    projs = []; booms = []; over = false; running = true; camX = 0;
+    goOverlay.hide();
+    $('fightDiff').style.display = 'none';
+    msg.textContent = DEFAULT_MSG; msgTimer = 0;
+    updateHud();
+  }
+  function endFight(playerWon){
+    over = true; running = false;
+    if(playerWon){
       streak++;
       const hs = maybeUpdateHighscore('fight', streak);
-      document.getElementById('fightHigh').textContent = hs;
-      document.getElementById('fightStreak').textContent = streak;
-    } else {
-      streak = 0;
-      document.getElementById('fightStreak').textContent = streak;
+      $('fightHigh').textContent = hs;
+    } else { streak = 0; }
+    $('fightStreak').textContent = streak;
+    updateHud();
+    endTimer = setTimeout(()=>{
+      goOverlay.show(
+        playerWon ? 'Sieg!' : 'Niederlage',
+        playerWon ? `Goku Black (${D.label}) besiegt! 🎉 Serie: ${streak}` : 'Goku Black war stärker — deine Serie wurde zurückgesetzt.',
+        playerWon ? 'win' : 'lose',
+        startFight,
+        { restartLabel:'🔄 Nochmal', secondLabel:'⚙️ Gegner wählen', onSecond:showDiff }
+      );
+    }, 1000);
+  }
+  stage.querySelectorAll('#fightDiff button').forEach(b=>{
+    b.onclick = ()=>{ diffKey = b.dataset.d; startFight(); };
+  });
+
+  /* ---------------- Eingaben ---------------- */
+  const KEYMAP = {
+    a:'left', A:'left', ArrowLeft:'left', d:'right', D:'right', ArrowRight:'right',
+    w:'up', W:'up', ArrowUp:'up', ' ':'up', s:'down', S:'down', ArrowDown:'down',
+    j:'punch', J:'punch', x:'punch', X:'punch', k:'kick', K:'kick', c:'kick', C:'kick',
+    l:'block', L:'block', v:'block', V:'block', h:'charge', H:'charge', b:'charge', B:'charge',
+    u:'ki', U:'ki', i:'kame', I:'kame', o:'genki', O:'genki', t:'transform', T:'transform', f:'fly', F:'fly'
+  };
+  const HOLD = { left:1, right:1, up:1, down:1, block:1, charge:1 };
+  function onKeyDown(e){
+    if(gamePaused) return;
+    const a = KEYMAP[e.key];
+    if(!a) return;
+    e.preventDefault();
+    if(!running) return;
+    if(HOLD[a]){ pin[a] = true; if(a === 'up' && !e.repeat) pin.upPressed = true; }
+    else if(!e.repeat) pin[a+'Pressed'] = true;
+  }
+  function onKeyUp(e){
+    const a = KEYMAP[e.key];
+    if(a && HOLD[a]) pin[a] = false;
+  }
+  document.addEventListener('keydown', onKeyDown);
+  document.addEventListener('keyup', onKeyUp);
+
+  const unbind = [];
+  area.querySelectorAll('.fp-btn').forEach(btn=>{
+    const hold = btn.dataset.hold, tap = btn.dataset.tap;
+    const down = ev=>{
+      ev.preventDefault();
+      if(!running || gamePaused) return;
+      if(hold){ pin[hold] = true; if(hold === 'up') pin.upPressed = true; } else pin[tap+'Pressed'] = true;
+      btn.classList.add('on');
+    };
+    const up = ev=>{ ev.preventDefault(); if(hold) pin[hold] = false; btn.classList.remove('on'); };
+    btn.addEventListener('touchstart', down, {passive:false});
+    btn.addEventListener('touchend', up, {passive:false});
+    btn.addEventListener('touchcancel', up, {passive:false});
+    btn.addEventListener('mousedown', down);
+    btn.addEventListener('mouseup', up);
+    btn.addEventListener('mouseleave', up);
+    unbind.push(()=>{
+      btn.removeEventListener('touchstart', down); btn.removeEventListener('touchend', up); btn.removeEventListener('touchcancel', up);
+      btn.removeEventListener('mousedown', down); btn.removeEventListener('mouseup', up); btn.removeEventListener('mouseleave', up);
+    });
+  });
+
+  /* ---------------- Hauptschleife ---------------- */
+  function update(dt){
+    E.aiT -= dt;
+    if(E.aiT <= 0){ E.aiT = D.react * (0.7 + Math.random()*0.6); aiThink(E, P); }
+    step(P, E, dt);
+    step(E, P, dt);
+    const sep = Math.abs(P.x - E.x);
+    if(sep > MAX_SEP){ const ex = (sep-MAX_SEP)/2, d = Math.sign(E.x - P.x) || 1; P.x += d*ex; E.x -= d*ex; }
+    updateProjs(dt);
+    hudTimer += dt;
+    if(hudTimer > 0.1){ hudTimer = 0; updateHud(); }
+    if(msgTimer > 0){ msgTimer -= dt; if(msgTimer <= 0) msg.textContent = DEFAULT_MSG; }
+  }
+  function loop(time){
+    if(!lastTime) lastTime = time;
+    const dt = Math.min(0.033, (time - lastTime)/1000);
+    lastTime = time;
+    if(!gamePaused){
+      if(P && !over) update(dt);
+      else if(P){ step(P, E, dt); step(E, P, dt); updateProjs(dt); }
+      if(P){
+        const midX = (P.x + E.x)/2;
+        const target = Math.max(0, Math.min(WORLD_W - VIEW_W, midX - VIEW_W/2));
+        camX += (target - camX) * Math.min(1, dt*6);
+      }
+      draw();
     }
-    goOverlay.show(
-      won ? 'Sieg!' : 'Niederlage',
-      won ? `Du hast den Gegner besiegt! 🎉 (Serie: ${streak})` : 'Der Gegner war stärker — deine Serie wurde zurückgesetzt.',
-      won ? 'win' : 'lose',
-      restartFight
-    );
-  }
-  function restartFight(){
-    you.hp = 100; foe.hp = 100; you.x = 60; foe.x = 280; you.y = groundY; foe.y = groundY;
-    you.vy = 0; foe.vy = 0; you.onGround = true; foe.onGround = true;
-    over = false;
-    updateBarsRaw();
-    rafId = requestAnimationFrame(update);
-  }
-  function updateBarsRaw(){
-    document.getElementById('youBar').style.width = you.hp+'%';
-    document.getElementById('foeBar').style.width = foe.hp+'%';
+    rafId = requestAnimationFrame(loop);
   }
 
-  function drawStick(p, color){
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 4;
-    const headY = p.y - 78;
-    ctx.beginPath();
-    ctx.arc(p.x, headY, 13, 0, Math.PI*2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(p.x, headY+13); ctx.lineTo(p.x, p.y-30);
-    ctx.moveTo(p.x, p.y-30); ctx.lineTo(p.x-13, p.y);
-    ctx.moveTo(p.x, p.y-30); ctx.lineTo(p.x+13, p.y);
-    const armLen = p.punchTimer>0 ? 30 : 14;
-    ctx.moveTo(p.x, headY+26); ctx.lineTo(p.x + p.facing*armLen, headY+40);
-    ctx.moveTo(p.x, headY+26); ctx.lineTo(p.x - p.facing*8, headY+40);
-    ctx.stroke();
-    if(p.hitCooldown>0){
-      ctx.strokeStyle = '#ffd166';
-      ctx.beginPath();
-      ctx.arc(p.x, headY, 20, 0, Math.PI*2);
-      ctx.stroke();
-    }
-  }
-
-  function draw(){
-    ctx.drawImage(landscape, 0, 0);
-    drawStick(you, '#5ec8ff');
-    drawStick(foe, '#e05d6f');
-    if(over){
-      ctx.fillStyle = 'rgba(5,12,30,0.6)';
-      ctx.fillRect(0,0,W,canvas.height);
-    }
-  }
-
-  function physics(p){
-    p.y += p.vy;
-    if(p.y < groundY){ p.vy += 0.9; }
-    else { p.y = groundY; p.vy = 0; p.onGround = true; }
-    if(p.punchTimer>0) p.punchTimer--;
-    if(p.hitCooldown>0) p.hitCooldown--;
-  }
-
-  function update(){
-    if(gamePaused){ rafId = requestAnimationFrame(update); return; }
-    // Spielersteuerung
-    if(keysDown['ArrowLeft']){ you.x -= 3.2; you.facing = -1; }
-    if(keysDown['ArrowRight']){ you.x += 3.2; you.facing = 1; }
-    if((keysDown['ArrowUp'] || keysDown[' ']) && you.onGround){ you.vy = -13; you.onGround = false; }
-    you.x = Math.max(20, Math.min(W-20, you.x));
-    physics(you);
-
-    // simple KI-Gegner: annähern, gelegentlich springen und schlagen
-    foe.aiTimer--;
-    const dist = you.x - foe.x;
-    if(Math.abs(dist) > 60){
-      foe.x += Math.sign(dist) * 2;
-      foe.facing = Math.sign(dist) || foe.facing;
-    } else if(foe.aiTimer<=0){
-      punch(foe, you);
-      foe.aiTimer = 45 + Math.random()*40;
-    }
-    if(foe.onGround && Math.random()<0.006){ foe.vy = -12; foe.onGround = false; }
-    foe.x = Math.max(20, Math.min(W-20, foe.x));
-    physics(foe);
-
-    draw();
-    if(!over) rafId = requestAnimationFrame(update);
-    else { draw(); }
-  }
-
-  draw();
-  rafId = requestAnimationFrame(update);
+  showDiff();
+  rafId = requestAnimationFrame(loop);
 
   return function stop(){
     cancelAnimationFrame(rafId);
-    document.removeEventListener('keydown', keyDown);
-    document.removeEventListener('keyup', keyUp);
-    unbindFns.forEach(fn=>fn());
+    clearTimeout(endTimer);
+    document.removeEventListener('keydown', onKeyDown);
+    document.removeEventListener('keyup', onKeyUp);
+    unbind.forEach(fn=>fn());
   };
 }
 
@@ -3015,7 +3614,7 @@ function initWar(area){
   const TOWER_TYPES = {
     archer: { key:'tower',      kind:'archer', name:'Bogenturm',  icon:'🏹', cost:150, hp:450, dmg:30, range:190, atkTime:1.3, role:'tower' },
     mage:   { key:'mage',       kind:'mage',   name:'Magierturm', icon:'🔥', cost:250, hp:500, dmg:60, range:210, atkTime:1.8, role:'tower', splash:45 },
-    ninja:  { key:'ninjatower', kind:'ninja',  name:'Ninjaturm',  icon:'🥷', cost:500, hp:650, dmg:0,  range:0,   atkTime:0,   role:'tower', spawnEvery:20 }
+    ninja:  { key:'ninjatower', kind:'ninja',  name:'Ninjaturm',  icon:'🥷', cost:500, hp:650, dmg:0,  range:0,   atkTime:0,   role:'tower', spawnEvery:20, detect:240 }
   };
 
   const UNIT_DEFS = {
@@ -3025,8 +3624,8 @@ function initWar(area){
     berserker: { name:'Berserker',      icon:'🔨', cost:125, hp:200, dmg:45, speed:30*SS, range:20,  atkTime:0.9, role:'melee', big:true },
     mage:      { name:'Magier',         icon:'🔥', cost:150, hp:100, dmg:55, speed:32*SS, range:150, atkTime:1.4, role:'ranged' },
     ninja:     { name:'Ninja',          icon:'🥷', cost:200, hp:150, dmg:60, speed:46*SS, range:16,  atkTime:0.6, role:'stealth' },
-    // Superkrieger: Son Goku als Stickman — schnell, stark, weicht Angriffen aus (Instinkt)
-    super:     { name:'Superkrieger',   icon:'⚡', cost:500, hp:600, dmg:70, speed:50*SS, range:22,  atkTime:0.5, role:'melee', scale:1.2, dodge:0.35 }
+    // Superkrieger: Son Goku als Stickman — schnell, stark, weicht aus, FLIEGT und schießt alle 10 s einen Energieball
+    super:     { name:'Superkrieger',   icon:'⚡', cost:500, hp:600, dmg:70, speed:50*SS, range:22,  atkTime:0.5, role:'melee', scale:1.2, dodge:0.35, fly:true, ballEvery:10, ballDmg:120, ballRange:280 }
   };
   const unitKeys = Object.keys(UNIT_DEFS);
   const enemyBasePool = ['sword','sword','archer'];       // wird nach Level erweitert
@@ -3104,6 +3703,7 @@ function initWar(area){
       const btn = document.createElement('button');
       btn.className = 'war-unit-btn' + (key === 'super' ? ' war-super' : '');
       btn.id = 'buy_'+key;
+      if(key === 'super') btn.title = 'Fliegt (Nahkämpfer erreichen ihn dann nicht), weicht aus und schießt alle 10 Sekunden einen Energieball.';
       const costLabel = unitCost(key) === 0 ? 'GRATIS' : def.cost+'g';
       btn.innerHTML = `<span class="u-icon">${def.icon}</span><span>${def.name}</span><span class="u-cost">${costLabel}</span>`;
       btn.addEventListener('click', ()=>spawnPlayerUnit(key));
@@ -3156,7 +3756,7 @@ function initWar(area){
     }
     updateStanceButtons();
     document.getElementById('warMsg').textContent =
-      s === 'garrison'  ? 'Truppen sammeln sich in der Burg. Bogenschützen und Magier schießen von oben.' :
+      s === 'garrison'  ? 'Truppen und Minenarbeiter ziehen sich in die Burg zurück. Bogenschützen und Magier schießen von oben.' :
       s === 'formation' ? 'Truppen stellen sich vor der Burg auf: Nahkämpfer vorne, Fernkämpfer hinten.' :
                           'Angriff! Alle Truppen außer den Minenarbeitern marschieren los.';
   }
@@ -3219,6 +3819,8 @@ function initWar(area){
       mineTimer: 0,
       stealth: key==='ninja',
       inside: false,
+      lift: 0,
+      ballTimer: def.ballEvery || 0,
       dead:false,
       anim:0
     };
@@ -3234,7 +3836,9 @@ function initWar(area){
     const aggro = Math.max(effRange(u), 26);
     for(const o of units){
       if(o===u || o.dead || o.side===u.side) continue;
-      if(o.stealth || o.inside) continue;      // Ninjas im Sneak-Modus und Truppen in der Burg sind nicht angreifbar
+      if(o.stealth && !(o.revealT > 0)) continue;   // Ninjas im Sneak-Modus sind nicht angreifbar (außer aufgedeckt)
+      if(o.inside) continue;                        // Truppen in der Burg sind nicht angreifbar
+      if(o.flying && (u.def.role==='melee' || u.def.role==='stealth')) continue;   // Nahkämpfer erreichen Flieger nicht
       const d = distance(u,o);
       if(d <= aggro && d < bestD){ best=o; bestD=d; }
     }
@@ -3353,6 +3957,19 @@ function initWar(area){
       if(u.dead) continue;
       u.anim += dt;
       if(u.dodgeFx > 0) u.dodgeFx -= dt;
+      if(u.revealT > 0) u.revealT -= dt;
+      if(u.poison){                                    // Giftpfeil: halbes Leben über 20 Sekunden
+        u.hp -= u.poison.dps*dt;
+        u.poison.t -= dt;
+        if(u.poison.t <= 0) u.poison = null;
+        if(u.hp <= 0 && !u.dead){ u.dead = true; continue; }
+      }
+      if(u.def.fly){                                   // Superkrieger: fliegt unterwegs, landet zum Kämpfen
+        const grounded = u.state==='fight' || u.state==='attackCastle' || u.inside;
+        u.flying = !grounded;
+        u.lift += ((u.flying ? 26 : 0) - u.lift) * Math.min(1, dt*8);
+        if(!u.inside) fireBall(u, dt);
+      }
 
       if(u.def.role==='tower'){ updateTower(u, dt); continue; }
       if(u.def.role==='miner'){ updateMiner(u, dt); continue; }
@@ -3427,6 +4044,38 @@ function initWar(area){
     }
   }
 
+  // Energieball des Superkriegers (alle 10 Sekunden): trifft den nächsten Gegner oder die gegnerische Burg
+  function fireBall(u, dt){
+    u.ballTimer -= dt;
+    if(u.ballTimer > 0) return;
+    const D = u.def;
+    let t = null, bd = Infinity;
+    for(const o of units){
+      if(o.dead || o.side===u.side || o.inside) continue;
+      if(o.stealth && !(o.revealT > 0)) continue;
+      const d = Math.abs(o.x - u.x);
+      if(d <= D.ballRange && d < bd){ t = o; bd = d; }
+    }
+    const castleX = u.side==='player' ? enemyCastleX : playerCastleX;
+    const toCastle = Math.abs(castleX - u.x) - (CASTLE_HALF + 6);
+    const y0 = groundY - (u.lift || 0) - 24;
+    if(t){
+      projectiles.push({ x:u.x, y:y0, tx:t.x, ty:groundY-30, t:0, key:'ki' });
+      dealDamage(u, t, D.ballDmg);
+      for(const o of units){
+        if(o!==t && !o.dead && o.side!==u.side && !o.inside && !(o.stealth && !(o.revealT > 0)) && Math.abs(o.x - t.x) <= 45) dealDamage(u, o, D.ballDmg*0.5);
+      }
+      u.ballTimer = D.ballEvery;
+    } else if(toCastle <= D.ballRange){
+      projectiles.push({ x:u.x, y:y0, tx:castleX, ty:groundY-60, t:0, key:'ki' });
+      if(u.side==='player') enemyCastleHP = Math.max(0, enemyCastleHP - D.ballDmg);
+      else playerCastleHP = Math.max(0, playerCastleHP - D.ballDmg);
+      u.ballTimer = D.ballEvery;
+    } else {
+      u.ballTimer = 0.5;                            // nichts in Reichweite — bald erneut prüfen
+    }
+  }
+
   function dealDamage(attacker, target, dmg){
     // Superkrieger (Ultra Instinkt) weicht manchen Angriffen aus
     if(target.def.dodge && Math.random() < target.def.dodge){ target.dodgeFx = 0.3; return; }
@@ -3440,6 +4089,19 @@ function initWar(area){
   // Minenarbeiter: laufen zur Mine, bauen Gold UND Stein ab und bringen die Fuhre zur Burg
   // (100 Gold + 50 Stein pro Fuhre). Gegnerische Minenarbeiter füllen die Kasse des Gegners.
   function updateMiner(u, dt){
+    if(u.side==='player' && stance==='garrison'){      // Rückzug: auch Minenarbeiter gehen in die Burg
+      if(!u.inside){
+        const dx = playerCastleX - u.x;
+        if(Math.abs(dx) <= 4){
+          u.inside = true;
+          if(u.loaded){ gold += GOLD_PER_TRIP; stone += STONE_PER_TRIP; u.loaded = false; }   // Fuhre abliefern
+          u.state = 'toMine'; u.mineTimer = 0;
+        } else {
+          u.x += Math.sign(dx) * Math.min(Math.abs(dx), u.def.speed*dt);
+        }
+      }
+      return;
+    }
     const walkSpeed = u.def.speed;
     const mineX = u.side==='player' ? GOLD_X : WORLD_W - GOLD_X;
     const baseX = u.side==='player' ? playerCastleX : enemyCastleX;
@@ -3465,8 +4127,8 @@ function initWar(area){
 
   // Projektile für Bogenschütze/Magier
   let projectiles = [];
-  function spawnProjectile(from, to){
-    projectiles.push({ x:from.x, y:from.inside ? groundY-82 : groundY-40, tx:to.x, ty:groundY-40, t:0, key:from.key });
+  function spawnProjectile(from, to, kind){
+    projectiles.push({ x:from.x, y:from.inside ? groundY-82 : groundY-40, tx:to.x, ty:groundY-40, t:0, key:kind || from.key });
   }
   function updateProjectiles(dt){
     projectiles.forEach(p=>{ p.t += dt*2.6; });
@@ -3496,9 +4158,9 @@ function initWar(area){
     opt = opt || {};
     const scale = opt.scale || u.def.scale || (u.def.big ? 1.7 : 1);
     const x = (opt.x != null ? opt.x : u.x) + (opt.dx || 0);
-    const baseY = opt.baseY != null ? opt.baseY : groundY;
+    const baseY = (opt.baseY != null ? opt.baseY : groundY) - (opt.baseY != null ? 0 : (u.lift || 0));
     const bodyColor = u.side==='player' ? '#00f0ff' : '#ff3860';
-    const alpha = (u.stealth ? 0.3 : 1) * (opt.alphaMul || 1);
+    const alpha = (u.stealth ? (u.revealT > 0 ? 0.85 : 0.3) : 1) * (opt.alphaMul || 1);
     ctx.globalAlpha = alpha;
     ctx.lineCap = 'round';
     const headY = baseY - 34*scale;
@@ -3516,6 +4178,16 @@ function initWar(area){
       super:     { body:'#ff8a1f', accent:'#14141c' }
     };
     const skin = skins[u.key] || {body:bodyColor, accent:bodyColor};
+
+    /* ---- Schatten unter fliegenden Einheiten, Ring um aufgedeckte Ninjas ---- */
+    if(opt.baseY == null && (u.lift || 0) > 2 && !opt.ghost){
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.ellipse(x, groundY, 9*scale, 2.5*scale, 0, 0, Math.PI*2); ctx.fill();
+    }
+    if(u.stealth && u.revealT > 0 && !opt.ghost){
+      ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(x, groundY, 11*scale, 3*scale, 0, 0, Math.PI*2); ctx.stroke();
+    }
 
     /* ---- Superkrieger (Son Goku): leichtes Leuchten in der Teamfarbe ---- */
     if(u.key==='super' && !opt.ghost){
@@ -3678,6 +4350,10 @@ function initWar(area){
       ctx.fillStyle = bodyColor;
       ctx.fillRect(x-barW/2, headY-24*scale, barW*Math.max(0,u.hp/u.maxHp), 4);
     }
+    if(u.poison && !opt.ghost){                              // Gift: grüner Punkt über der Lebensleiste
+      ctx.fillStyle = 'rgba(125,255,90,0.95)';
+      ctx.beginPath(); ctx.arc(x, headY-31*scale, 2.6 + 0.8*Math.sin(u.anim*10), 0, Math.PI*2); ctx.fill();
+    }
     /* ---- Ausweichen: Nachbilder (Ultra Instinkt) ---- */
     if(u.dodgeFx > 0 && !opt.ghost){
       drawStick(u, { dx:-16, alphaMul:0.35, ghost:true, noBar:true });
@@ -3772,7 +4448,7 @@ function initWar(area){
         mctx.fillStyle = '#c5cce0'; mctx.fillRect(u.x*k - 2, gy - 11, 4, 11);
         continue;
       }
-      if(u.stealth && u.side === 'enemy') continue;      // getarnte Gegner sieht man nicht
+      if(u.stealth && u.side === 'enemy' && !(u.revealT > 0)) continue;      // getarnte Gegner sieht man nicht (außer aufgedeckt)
       mctx.fillStyle = u.side === 'player' ? '#00f0ff' : '#ff3860';
       mctx.globalAlpha = u.stealth ? 0.5 : 1;
       mctx.beginPath(); mctx.arc(u.x*k, gy - 5, 2.4, 0, Math.PI*2); mctx.fill();
@@ -3859,6 +4535,22 @@ function initWar(area){
   function updateTower(u, dt){
     const D = u.def;
     if(D.kind === 'ninja'){
+      // Getarnte gegnerische Ninjas in Reichweite werden aufgedeckt ...
+      for(const o of units){
+        if(!o.dead && o.side!==u.side && o.stealth && Math.abs(o.x - u.x) <= D.detect) o.revealT = 0.4;
+      }
+      // ... und mit einem Giftpfeil beschossen: halbes Leben in 20 Sekunden
+      u.poisonCd = (u.poisonCd || 0) - dt;
+      if(u.poisonCd <= 0){
+        let t = null, bd = Infinity;
+        for(const o of units){
+          if(o.dead || o.side===u.side || o.key!=='ninja' || !(o.revealT > 0) || o.poison) continue;
+          const d = Math.abs(o.x - u.x);
+          if(d <= D.detect && d < bd){ t = o; bd = d; }
+        }
+        if(t){ t.poison = { t:20, dps: t.maxHp*0.5/20 }; spawnProjectile(u, t, 'poison'); u.poisonCd = 2.5; }
+        else u.poisonCd = 0.3;
+      }
       u.spawnTimer -= dt;
       if(u.spawnTimer <= 0){
         u.spawnTimer = D.spawnEvery;
@@ -4072,7 +4764,17 @@ function initWar(area){
       const x = p.x + (p.tx-p.x)*p.t;
       const y = p.y + (p.ty-p.y)*p.t;
       if(x < cx-20 || x > cx+W+20) return;
-      if(p.key==='mage'){
+      if(p.key==='ki'){
+        ctx.fillStyle = 'rgba(120,200,255,0.4)';
+        ctx.beginPath(); ctx.arc(x,y,11,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#e8f6ff';
+        ctx.beginPath(); ctx.arc(x,y,5.5,0,Math.PI*2); ctx.fill();
+      } else if(p.key==='poison'){
+        ctx.strokeStyle = '#7dff5a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x-7,y); ctx.lineTo(x+7,y); ctx.stroke();
+        ctx.fillStyle = '#7dff5a';
+        ctx.beginPath(); ctx.arc(x+7,y,2,0,Math.PI*2); ctx.fill();
+      } else if(p.key==='mage'){
         ctx.fillStyle = 'rgba(255,140,40,0.35)';
         ctx.beginPath(); ctx.arc(x,y,7,0,Math.PI*2); ctx.fill();
         ctx.fillStyle = 'rgba(255,180,80,0.9)';
@@ -4816,6 +5518,792 @@ function initDrop(area){
     canvas.removeEventListener('pointermove', onPointerMove);
     canvas.removeEventListener('pointerup', onPointerUp);
     unbind.forEach(fn=>fn());
+  };
+}
+
+/* =================================================================
+   PONG — gegen den Computer (Highscore) oder zu zweit an einem Gerät
+================================================================= */
+function initPong(area){
+  area.innerHTML = `
+    <div class="score">Deine Punkte: <span id="pgScore">0</span> &nbsp;|&nbsp; Computer: <span id="pgAi">0</span> / 5 &nbsp;|&nbsp; 🏆 <span id="pgHigh">0</span></div>
+    <div class="mode-row" id="pongModes">
+      <button class="back-btn active" data-m="1">1 Spieler</button>
+      <button class="back-btn" data-m="2">2 Spieler (lokal)</button>
+    </div>
+    <div class="game-stage" id="pongStage"><canvas id="pongCanvas" width="400" height="260"></canvas></div>
+    <div class="hint" id="pongHint">W/S oder ↑/↓ bewegen · am Handy: Finger auf dem Feld ziehen · Computer gewinnt bei 5 Punkten</div>
+    <div class="touch-controls" style="justify-content:center;">
+      <div class="touch-pad"><button class="touch-btn" id="pgUp">▲</button><button class="touch-btn" id="pgDown">▼</button></div>
+    </div>
+  `;
+  const canvas = document.getElementById('pongCanvas');
+  const ctx = canvas.getContext('2d');
+  const goOverlay = createGameOverOverlay(document.getElementById('pongStage'));
+  const W = canvas.width, H = canvas.height, PH = 54, PW = 8;
+  let mode = 1, score, aiScore, p1, p2, ball, over, rafId, lastTime, aiErr, aiErrT, serveT, p2Score;
+  const keys = {};
+  document.getElementById('pgHigh').textContent = getHighscore('pong');
+
+  function serve(dir){
+    ball = { x:W/2, y:H/2, vx:dir*230, vy:(Math.random()*2-1)*120, spd:230 };
+    serveT = 0.7;
+  }
+  function reset(){
+    score = 0; aiScore = 0; p2Score = 0; over = false;
+    p1 = { y:H/2 - PH/2 }; p2 = { y:H/2 - PH/2 };
+    aiErr = 0; aiErrT = 0;
+    serve(Math.random() < 0.5 ? 1 : -1);
+    document.getElementById('pgScore').textContent = 0;
+    document.getElementById('pgAi').textContent = 0;
+    document.getElementById('pgHigh').textContent = getHighscore('pong');
+    goOverlay.hide();
+  }
+  function setMode(m){
+    mode = m;
+    document.querySelectorAll('#pongModes button').forEach(b=>b.classList.toggle('active', +b.dataset.m === m));
+    document.getElementById('pongHint').textContent = m === 1
+      ? 'W/S oder ↑/↓ bewegen · am Handy: Finger auf dem Feld ziehen · Computer gewinnt bei 5 Punkten'
+      : 'Spieler 1: W/S · Spieler 2: ↑/↓ (oder Finger links/rechts) · Wer zuerst 7 Punkte hat, gewinnt';
+    reset();
+  }
+  document.querySelectorAll('#pongModes button').forEach(b=>{ b.onclick = ()=>setMode(+b.dataset.m); });
+
+  function update(dt){
+    // Paddles
+    const sp = 280;
+    if(mode === 1){
+      if(keys.w || keys.up) p1.y -= sp*dt;
+      if(keys.s || keys.down) p1.y += sp*dt;
+      if(keys.btnUp) p1.y -= sp*dt;
+      if(keys.btnDown) p1.y += sp*dt;
+      // Computer
+      aiErrT -= dt;
+      if(aiErrT <= 0){ aiErrT = 0.45; aiErr = (Math.random()*2-1) * Math.max(8, 36 - score*2.5); }
+      const target = (ball.vx > 0 ? ball.y + aiErr : H/2) - PH/2;
+      const aiSp = Math.min(300, 130 + score*14);
+      const d = target - p2.y;
+      p2.y += Math.max(-aiSp*dt, Math.min(aiSp*dt, d));
+    } else {
+      if(keys.w) p1.y -= sp*dt; if(keys.s) p1.y += sp*dt;
+      if(keys.up) p2.y -= sp*dt; if(keys.down) p2.y += sp*dt;
+    }
+    p1.y = Math.max(0, Math.min(H-PH, p1.y)); p2.y = Math.max(0, Math.min(H-PH, p2.y));
+
+    if(serveT > 0){ serveT -= dt; return; }
+    ball.x += ball.vx*dt; ball.y += ball.vy*dt;
+    if(ball.y < 5){ ball.y = 5; ball.vy = Math.abs(ball.vy); }
+    if(ball.y > H-5){ ball.y = H-5; ball.vy = -Math.abs(ball.vy); }
+    // Schläger
+    const hit = (px, py, dir)=>{
+      if(ball.vx*dir < 0 && Math.abs(ball.x - px) < PW/2 + 6 && ball.y > py - 4 && ball.y < py + PH + 4){
+        const off = ((ball.y - (py + PH/2)) / (PH/2));
+        ball.spd = Math.min(520, ball.spd * 1.05);
+        const ang = off * 0.95;
+        ball.vx = dir * Math.cos(ang) * ball.spd;
+        ball.vy = Math.sin(ang) * ball.spd;
+        ball.x = px + dir*(PW/2 + 7);
+      }
+    };
+    hit(18, p1.y, 1); hit(W-18, p2.y, -1);
+    // Punkte
+    if(ball.x < -10){
+      if(mode === 1){ aiScore++; document.getElementById('pgAi').textContent = aiScore; }
+      else { p2Score++; document.getElementById('pgScore').textContent = p2Score; }
+      afterPoint(1);
+    } else if(ball.x > W+10){
+      if(mode === 1){ score++; document.getElementById('pgScore').textContent = score; }
+      else { score++; document.getElementById('pgAi').textContent = score; }
+      afterPoint(-1);
+    }
+  }
+  function afterPoint(dir){
+    if(mode === 1){
+      if(aiScore >= 5) return finish();
+    } else if(score >= 7 || p2Score >= 7) return finish();
+    serve(dir);
+  }
+  function finish(){
+    over = true;
+    if(mode === 1){
+      const hs = maybeUpdateHighscore('pong', score);
+      document.getElementById('pgHigh').textContent = hs;
+      goOverlay.show('Game Over', `Du hast ${score} Punkte geholt. (Highscore: ${hs})`, 'lose', reset);
+    } else {
+      const left = p2Score > score;
+      goOverlay.show('Spiel vorbei', `${left ? 'Spieler 1' : 'Spieler 2'} gewinnt mit ${Math.max(score,p2Score)} : ${Math.min(score,p2Score)}!`, 'win', reset);
+    }
+  }
+  function draw(){
+    ctx.fillStyle = '#03010a'; ctx.fillRect(0,0,W,H);
+    ctx.setLineDash([6,8]); ctx.strokeStyle = 'rgba(0,240,255,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#00f0ff'; ctx.fillRect(14, p1.y, PW, PH);
+    ctx.fillStyle = mode === 1 ? '#ff3860' : '#ff2bd6'; ctx.fillRect(W-14-PW, p2.y, PW, PH);
+    if(serveT <= 0 || Math.floor(serveT*10)%2 === 0){
+      ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(ball.x, ball.y, 6, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+  function loop(t){
+    if(!lastTime) lastTime = t;
+    const dt = Math.min(0.03, (t-lastTime)/1000); lastTime = t;
+    if(!gamePaused){ if(!over) update(dt); draw(); }
+    rafId = requestAnimationFrame(loop);
+  }
+  function setKey(e, v){
+    const k = e.key;
+    if(k==='w'||k==='W') keys.w = v;
+    else if(k==='s'||k==='S') keys.s = v;
+    else if(k==='ArrowUp') keys.up = v;
+    else if(k==='ArrowDown') keys.down = v;
+    else return false;
+    return true;
+  }
+  function onKeyDown(e){ if(gamePaused) return; if(setKey(e,true)) e.preventDefault(); }
+  function onKeyUp(e){ setKey(e,false); }
+  document.addEventListener('keydown', onKeyDown); document.addEventListener('keyup', onKeyUp);
+  function pointer(e){
+    const r = canvas.getBoundingClientRect();
+    const y = (e.clientY - r.top) * (H/r.height) - PH/2, x = (e.clientX - r.left) * (W/r.width);
+    if(mode === 1 || x < W/2) p1.y = y; else p2.y = y;
+  }
+  canvas.addEventListener('pointermove', pointer); canvas.addEventListener('pointerdown', pointer);
+  const hold = (id, key)=>{
+    const el = document.getElementById(id);
+    const dn = e=>{ e.preventDefault(); keys[key] = true; }, up = e=>{ e.preventDefault(); keys[key] = false; };
+    el.addEventListener('touchstart', dn, {passive:false}); el.addEventListener('touchend', up, {passive:false}); el.addEventListener('touchcancel', up, {passive:false});
+    el.addEventListener('mousedown', dn); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+  };
+  hold('pgUp','btnUp'); hold('pgDown','btnDown');
+
+  reset();
+  rafId = requestAnimationFrame(loop);
+  return function stop(){
+    cancelAnimationFrame(rafId);
+    document.removeEventListener('keydown', onKeyDown); document.removeEventListener('keyup', onKeyUp);
+    canvas.removeEventListener('pointermove', pointer); canvas.removeEventListener('pointerdown', pointer);
+  };
+}
+
+/* =================================================================
+   MINESWEEPER — drei Schwierigkeitsgrade, Flaggen, Zeit
+================================================================= */
+function initMine(area){
+  const LEVELS = {
+    easy: { c:9,  r:9,  m:10, base:300,  label:'Leicht' },
+    mid:  { c:12, r:12, m:24, base:600,  label:'Mittel' },
+    hard: { c:16, r:16, m:40, base:1000, label:'Schwer' }
+  };
+  area.innerHTML = `
+    <div class="score">💣 <span id="msMines">10</span> &nbsp;|&nbsp; ⏱ <span id="msTime">0</span> s &nbsp;|&nbsp; 🏆 <span id="msHigh">0</span></div>
+    <div class="mode-row" id="msLevels">
+      <button class="back-btn active" data-l="easy">Leicht</button>
+      <button class="back-btn" data-l="mid">Mittel</button>
+      <button class="back-btn" data-l="hard">Schwer</button>
+    </div>
+    <div class="game-stage" id="mineStage"><div class="mine-grid" id="mineGrid"></div></div>
+    <div class="touch-controls" style="justify-content:center;"><button class="back-btn" id="msFlagBtn">⛏️ Aufdecken</button></div>
+    <div class="hint">Tippen: aufdecken · Knopf „Flagge“, Rechtsklick oder langes Drücken: Flagge setzen · Der erste Zug ist immer sicher.</div>
+  `;
+  const grid = document.getElementById('mineGrid');
+  const goOverlay = createGameOverOverlay(document.getElementById('mineStage'));
+  let lvl = 'easy', C, R, M, cells, started, over, flagMode = false, timeSec, timer, revealed, flags, pressTimer = null, longFired = false;
+  document.getElementById('msHigh').textContent = getHighscore('mine');
+
+  function neighbors(i){
+    const x = i % C, y = Math.floor(i / C), out = [];
+    for(let dy=-1; dy<=1; dy++) for(let dx=-1; dx<=1; dx++){
+      if(!dx && !dy) continue;
+      const nx = x+dx, ny = y+dy;
+      if(nx>=0 && nx<C && ny>=0 && ny<R) out.push(ny*C+nx);
+    }
+    return out;
+  }
+  function newBoard(){
+    const L = LEVELS[lvl]; C = L.c; R = L.r; M = L.m;
+    cells = Array.from({length:C*R}, ()=>({ mine:false, open:false, flag:false, n:0 }));
+    started = false; over = false; revealed = 0; flags = 0; timeSec = 0;
+    clearInterval(timer); timer = setInterval(()=>{ if(started && !over && !gamePaused){ timeSec++; document.getElementById('msTime').textContent = timeSec; } }, 1000);
+    grid.style.gridTemplateColumns = `repeat(${C}, 1fr)`;
+    grid.style.width = `min(100%, ${C*30}px)`;
+    grid.innerHTML = cells.map((_,i)=>`<button class="ms-cell" data-i="${i}"></button>`).join('');
+    document.getElementById('msMines').textContent = M;
+    document.getElementById('msTime').textContent = 0;
+    document.getElementById('msHigh').textContent = getHighscore('mine');
+    goOverlay.hide();
+  }
+  function placeMines(safe){
+    const avoid = new Set([safe, ...neighbors(safe)]);
+    let placed = 0;
+    while(placed < M){
+      const i = Math.floor(Math.random()*C*R);
+      if(avoid.has(i) || cells[i].mine) continue;
+      cells[i].mine = true; placed++;
+    }
+    cells.forEach((c,i)=>{ c.n = neighbors(i).filter(j=>cells[j].mine).length; });
+  }
+  function paint(i){
+    const c = cells[i], el = grid.children[i];
+    el.className = 'ms-cell' + (c.open ? ' open' : '') + (c.flag ? ' flag' : '') + (c.open && c.mine ? ' boom' : '');
+    el.textContent = c.open ? (c.mine ? '💣' : (c.n ? c.n : '')) : (c.flag ? '🚩' : '');
+    if(c.open && c.n && !c.mine) el.dataset.n = c.n;
+  }
+  function reveal(i){
+    const stack = [i];
+    while(stack.length){
+      const k = stack.pop(), c = cells[k];
+      if(c.open || c.flag) continue;
+      c.open = true; revealed++; paint(k);
+      if(c.mine) return lose(k);
+      if(c.n === 0) neighbors(k).forEach(j=>{ if(!cells[j].open) stack.push(j); });
+    }
+    if(!over && revealed === C*R - M) win();
+  }
+  function toggleFlag(i){
+    const c = cells[i];
+    if(c.open || over) return;
+    c.flag = !c.flag; flags += c.flag ? 1 : -1; paint(i);
+    document.getElementById('msMines').textContent = M - flags;
+  }
+  function lose(hitIdx){
+    over = true;
+    cells.forEach((c,i)=>{ if(c.mine && !c.flag){ c.open = true; paint(i); } });
+    grid.children[hitIdx].classList.add('boom');
+    goOverlay.show('Boom!', 'Du hast eine Mine erwischt.', 'lose', newBoard, { restartLabel:'🔄 Nochmal' });
+  }
+  function win(){
+    over = true;
+    const L = LEVELS[lvl];
+    const pts = L.base + Math.max(0, 300 - timeSec*2);
+    const hs = maybeUpdateHighscore('mine', pts);
+    document.getElementById('msHigh').textContent = hs;
+    goOverlay.show('Gewonnen!', `${L.label}: ${timeSec} s — ${pts} Punkte. (Highscore: ${hs})`, 'win', newBoard, { restartLabel:'🔄 Nochmal' });
+  }
+  function act(i){
+    if(over || gamePaused) return;
+    if(flagMode){ toggleFlag(i); return; }
+    const c = cells[i];
+    if(c.flag) return;
+    if(!started){ started = true; placeMines(i); }
+    if(c.open && c.n > 0){                                    // Akkord: Nachbarn aufdecken, wenn genug Flaggen stehen
+      const nb = neighbors(i);
+      if(nb.filter(j=>cells[j].flag).length === c.n) nb.forEach(j=>{ if(!cells[j].flag && !cells[j].open && !over) reveal(j); });
+      return;
+    }
+    reveal(i);
+  }
+  grid.addEventListener('click', e=>{
+    if(longFired){ longFired = false; return; }
+    const b = e.target.closest('.ms-cell'); if(b) act(+b.dataset.i);
+  });
+  grid.addEventListener('contextmenu', e=>{
+    e.preventDefault();
+    const b = e.target.closest('.ms-cell'); if(b && !gamePaused) toggleFlag(+b.dataset.i);
+  });
+  grid.addEventListener('pointerdown', e=>{
+    const b = e.target.closest('.ms-cell'); if(!b || e.pointerType === 'mouse') return;
+    longFired = false;
+    pressTimer = setTimeout(()=>{ longFired = true; if(!gamePaused) toggleFlag(+b.dataset.i); }, 450);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>grid.addEventListener(ev, ()=>{ clearTimeout(pressTimer); }));
+  document.getElementById('msFlagBtn').onclick = ()=>{
+    flagMode = !flagMode;
+    document.getElementById('msFlagBtn').textContent = flagMode ? '🚩 Flaggenmodus' : '⛏️ Aufdecken';
+  };
+  document.querySelectorAll('#msLevels button').forEach(b=>{
+    b.onclick = ()=>{
+      lvl = b.dataset.l;
+      document.querySelectorAll('#msLevels button').forEach(x=>x.classList.toggle('active', x === b));
+      newBoard();
+    };
+  });
+  newBoard();
+  return function stop(){ clearInterval(timer); clearTimeout(pressTimer); };
+}
+
+/* =================================================================
+   PLATFORMER — 3 Level: springen, Münzen sammeln, Gegner stampfen, Flagge erreichen
+================================================================= */
+function initPlat(area){
+  area.innerHTML = `
+    <div class="score">Level <span id="plLvl">1</span>/3 &nbsp;|&nbsp; ❤️ <span id="plLives">3</span> &nbsp;|&nbsp; 🪙 <span id="plCoins">0</span> &nbsp;|&nbsp; Punkte: <span id="plScore">0</span> &nbsp;|&nbsp; 🏆 <span id="plHigh">0</span></div>
+    <div class="game-stage" id="platStage"><canvas id="platCanvas" width="480" height="264"></canvas></div>
+    <div class="hint">A/D oder ← → laufen · W / ↑ / Leertaste springen · auf Gegner springen, Münzen sammeln, die Flagge erreichen!</div>
+    <div class="touch-controls">
+      <div class="touch-pad"><button class="touch-btn" id="plL">◀</button><button class="touch-btn" id="plR">▶</button></div>
+      <div class="touch-pad"><button class="touch-btn action" id="plJ">⤒</button></div>
+    </div>
+  `;
+  const canvas = document.getElementById('platCanvas');
+  const ctx = canvas.getContext('2d');
+  const goOverlay = createGameOverOverlay(document.getElementById('platStage'));
+  const T = 24, VW = canvas.width, VH = canvas.height, ROWS = 11;
+  document.getElementById('plHigh').textContent = getHighscore('plat');
+
+  // Level werden aus Bausteinen zusammengesetzt (Lücken, Plattformen, Münzen, Gegner, Stacheln, Ziel)
+  function buildLevel(w, o){
+    const g = Array.from({length:ROWS}, ()=>Array(w).fill('.'));
+    for(let x=0;x<w;x++){ g[9][x] = '#'; g[10][x] = '#'; }
+    (o.gaps||[]).forEach(([x,len])=>{ for(let i=0;i<len;i++){ g[9][x+i] = '.'; g[10][x+i] = '.'; } });
+    (o.plat||[]).forEach(([x,y,len])=>{ for(let i=0;i<len;i++) g[y][x+i] = '#'; });
+    (o.coins||[]).forEach(([x,y,n])=>{ for(let i=0;i<(n||1);i++) if(g[y][x+i] === '.') g[y][x+i] = 'o'; });
+    (o.enemies||[]).forEach(([x,y])=>{ if(g[y+1][x] === '#') g[y][x] = 'e'; });
+    (o.spikes||[]).forEach(([x,len])=>{ for(let i=0;i<(len||1);i++) if(g[9][x+i] === '#' && g[8][x+i] === '.') g[8][x+i] = '^'; });
+    g[8][o.flag] = 'F';
+    return g.map(r=>r.join(''));
+  }
+  const LEVELS = [
+    buildLevel(70, { gaps:[[16,3],[34,3],[50,3]], plat:[[10,6,4],[21,6,3],[29,4,3],[40,6,5],[45,4,3],[56,5,4],[58,6,3]],
+      coins:[[10,5,4],[21,5,3],[29,3,3],[40,5,5],[45,3,3],[56,4,4],[58,5,3],[17,6,1],[35,6,1],[51,6,1]],
+      enemies:[[31,8],[38,8],[46,8],[57,8]], spikes:[[27,1],[64,1]], flag:68 }),
+    buildLevel(80, { gaps:[[12,3],[26,3],[40,3],[55,3],[66,3]], plat:[[8,6,3],[15,6,3],[19,3,3],[30,6,4],[36,5,3],[44,6,3],[48,3,4],[58,6,3],[62,5,3],[70,6,4]],
+      coins:[[8,5,3],[15,5,3],[19,2,3],[30,5,4],[36,4,3],[44,5,3],[48,2,4],[58,5,3],[62,4,3],[70,5,4],[13,6,1],[27,6,1],[41,6,1],[56,6,1],[67,6,1]],
+      enemies:[[22,8],[34,8],[52,8],[62,8],[74,8]], spikes:[[21,1],[50,1]], flag:78 }),
+    buildLevel(90, { gaps:[[10,3],[20,3],[30,3],[41,3],[52,3],[63,3],[74,3]], plat:[[6,6,3],[14,6,3],[24,6,3],[34,6,3],[37,4,3],[45,6,3],[56,6,3],[59,4,3],[67,6,3],[77,6,3],[86,4,3]],
+      coins:[[6,5,3],[14,5,3],[24,5,3],[34,5,3],[37,3,3],[45,5,3],[56,5,3],[59,3,3],[67,5,3],[77,5,3],[86,3,3],[11,6,1],[21,6,1],[31,6,1],[42,6,1],[53,6,1],[64,6,1],[75,6,1]],
+      enemies:[[17,8],[26,8],[35,8],[46,8],[58,8],[70,8],[80,8],[87,8]], spikes:[[83,1]], flag:88 })
+  ];
+
+  let li, tiles, LW, coins, enemies, flag, p, camX, score, lives, coinCount, over, rafId, lastTime, spawn, t = 0;
+  const key = { l:false, r:false, j:false, jp:false };
+
+  function loadLevel(n){
+    li = n; tiles = LEVELS[n].map(r=>r.split('')); LW = tiles[0].length;
+    coins = []; enemies = []; flag = null; spawn = { x:2*T, y:8*T-20 };
+    for(let y=0;y<ROWS;y++) for(let x=0;x<LW;x++){
+      const c = tiles[y][x];
+      if(c === 'o'){ coins.push({ x:x*T+T/2, y:y*T+T/2, got:false }); tiles[y][x] = '.'; }
+      else if(c === 'e'){ enemies.push({ x:x*T+3, y:(y+1)*T-14, w:18, h:14, dir:-1, alive:true }); tiles[y][x] = '.'; }
+      else if(c === 'F'){ flag = { x:x*T+T/2-2, y:(y-1)*T, w:4, h:2*T }; tiles[y][x] = '.'; }
+    }
+    p = { x:spawn.x, y:spawn.y, w:14, h:20, vx:0, vy:0, on:false, face:1, inv:0, coyote:0, buf:0 };
+    camX = 0;
+    document.getElementById('plLvl').textContent = n+1;
+  }
+  function reset(){
+    score = 0; lives = 3; coinCount = 0; over = false;
+    loadLevel(0); hud(); goOverlay.hide();
+    document.getElementById('plHigh').textContent = getHighscore('plat');
+  }
+  function hud(){
+    document.getElementById('plLives').textContent = lives;
+    document.getElementById('plCoins').textContent = coinCount;
+    document.getElementById('plScore').textContent = score;
+  }
+  const solid = (tx,ty)=> tx < 0 || tx >= LW ? true : (ty < 0 || ty >= ROWS ? false : tiles[ty][tx] === '#');
+  const overlap = (a,b)=> a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+
+  function hurt(){
+    if(p.inv > 0 || over) return;
+    lives--; hud();
+    if(lives <= 0) return finish(false);
+    p.x = spawn.x; p.y = spawn.y; p.vx = 0; p.vy = 0; p.inv = 1.8; camX = 0;
+  }
+  function finish(won){
+    over = true;
+    const hs = maybeUpdateHighscore('plat', score);
+    document.getElementById('plHigh').textContent = hs;
+    if(won) goOverlay.show('Geschafft!', `Alle 3 Level gemeistert — ${score} Punkte. (Highscore: ${hs})`, 'win', reset);
+    else goOverlay.show('Game Over', `Du hast ${score} Punkte erreicht. (Highscore: ${hs})`, 'lose', reset);
+  }
+  function levelDone(){
+    score += 100 + lives*20; hud();
+    if(li >= LEVELS.length-1) return finish(true);
+    loadLevel(li+1);
+  }
+
+  function update(dt){
+    t += dt;
+    // Eingabe
+    const mx = (key.r ? 1 : 0) - (key.l ? 1 : 0);
+    p.vx += (mx*170 - p.vx) * Math.min(1, dt*14);
+    if(mx) p.face = mx;
+    p.coyote = p.on ? 0.09 : p.coyote - dt;
+    p.buf -= dt;
+    if(key.jp){ p.buf = 0.1; key.jp = false; }
+    if(p.buf > 0 && p.coyote > 0){ p.vy = -620; p.coyote = 0; p.buf = 0; p.on = false; }
+    p.vy += 1800*dt;
+    if(!key.j && p.vy < 0) p.vy += 2600*dt;               // kürzerer Sprung beim Loslassen
+    p.vy = Math.min(p.vy, 900);
+    if(p.inv > 0) p.inv -= dt;
+
+    // X
+    p.x += p.vx*dt;
+    if(p.x < 0){ p.x = 0; p.vx = 0; }
+    {
+      const x0 = Math.floor(p.x/T), x1 = Math.floor((p.x+p.w-0.01)/T), y0 = Math.floor(p.y/T), y1 = Math.floor((p.y+p.h-0.01)/T);
+      for(let ty=y0; ty<=y1; ty++) for(let tx=x0; tx<=x1; tx++) if(solid(tx,ty)){
+        if(p.vx > 0) p.x = tx*T - p.w; else if(p.vx < 0) p.x = (tx+1)*T;
+        p.vx = 0;
+      }
+    }
+    // Y
+    p.y += p.vy*dt; p.on = false;
+    {
+      const x0 = Math.floor(p.x/T), x1 = Math.floor((p.x+p.w-0.01)/T), y0 = Math.floor(p.y/T), y1 = Math.floor((p.y+p.h-0.01)/T);
+      for(let ty=y0; ty<=y1; ty++) for(let tx=x0; tx<=x1; tx++) if(solid(tx,ty)){
+        if(p.vy > 0){ p.y = ty*T - p.h; p.on = true; } else if(p.vy < 0){ p.y = (ty+1)*T; }
+        p.vy = 0;
+      }
+    }
+    if(p.y > VH + 60) hurt();
+
+    // Münzen
+    coins.forEach(c=>{
+      if(!c.got && Math.abs(c.x - (p.x+p.w/2)) < 14 && Math.abs(c.y - (p.y+p.h/2)) < 16){ c.got = true; coinCount++; score += 10; hud(); }
+    });
+    // Stacheln
+    {
+      const x0 = Math.floor(p.x/T), x1 = Math.floor((p.x+p.w-0.01)/T);
+      for(let tx=x0; tx<=x1; tx++) if(tiles[8] && tiles[8][tx] === '^' && p.y + p.h > 8*T + 10) hurt();
+    }
+    // Gegner
+    enemies.forEach(e=>{
+      if(!e.alive) return;
+      const front = e.dir > 0 ? e.x + e.w + 1 : e.x - 1;
+      const ty = Math.floor((e.y + e.h/2)/T), below = Math.floor((e.y + e.h + 2)/T);
+      if(solid(Math.floor(front/T), ty) || !solid(Math.floor(front/T), below)) e.dir *= -1;
+      e.x += e.dir*42*dt;
+      if(overlap(p, e)){
+        if(p.vy > 80 && p.y + p.h - e.y < 14){ e.alive = false; p.vy = -380; score += 50; hud(); }
+        else hurt();
+      }
+    });
+    // Ziel
+    if(flag && overlap(p, flag)) levelDone();
+    camX = Math.max(0, Math.min(LW*T - VW, p.x + p.w/2 - VW/2));
+  }
+
+  function draw(){
+    const g = ctx.createLinearGradient(0,0,0,VH); g.addColorStop(0,'#180a35'); g.addColorStop(1,'#33195c');
+    ctx.fillStyle = g; ctx.fillRect(0,0,VW,VH);
+    // Sterne und Hügel (Parallax)
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    for(let i=0;i<40;i++){ const sx = ((i*97)%(VW+60) - camX*0.1 + 600) % (VW+60); ctx.fillRect(sx, (i*53)%150, 1.5, 1.5); }
+    ctx.fillStyle = '#24104a';
+    for(let i=-1;i<6;i++){ const bx = i*170 - (camX*0.3)%170; ctx.beginPath(); ctx.moveTo(bx, 216); ctx.lineTo(bx+85, 120 + (i%2)*20); ctx.lineTo(bx+170, 216); ctx.fill(); }
+    ctx.save(); ctx.translate(-Math.round(camX), 0);
+    const x0 = Math.max(0, Math.floor(camX/T)), x1 = Math.min(LW-1, Math.ceil((camX+VW)/T));
+    for(let ty=0; ty<ROWS; ty++) for(let tx=x0; tx<=x1; tx++){
+      const c = tiles[ty][tx];
+      if(c === '#'){
+        ctx.fillStyle = '#2a1c52'; ctx.fillRect(tx*T, ty*T, T, T);
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.strokeRect(tx*T+0.5, ty*T+0.5, T-1, T-1);
+        if(ty === 0 || tiles[ty-1][tx] !== '#'){ ctx.fillStyle = '#00f0ff'; ctx.fillRect(tx*T, ty*T, T, 3); ctx.fillStyle = 'rgba(0,240,255,0.25)'; ctx.fillRect(tx*T, ty*T+3, T, 3); }
+      } else if(c === '^'){
+        ctx.fillStyle = '#ff3860';
+        ctx.beginPath(); ctx.moveTo(tx*T+1, (ty+1)*T); ctx.lineTo(tx*T+T/2, ty*T+8); ctx.lineTo((tx+1)*T-1, (ty+1)*T); ctx.closePath(); ctx.fill();
+      }
+    }
+    // Ziel
+    if(flag){
+      ctx.fillStyle = '#c5cce0'; ctx.fillRect(flag.x, flag.y, 3, flag.h);
+      ctx.fillStyle = '#ff2bd6'; ctx.beginPath(); ctx.moveTo(flag.x+3, flag.y+2); ctx.lineTo(flag.x+26, flag.y+11); ctx.lineTo(flag.x+3, flag.y+20); ctx.closePath(); ctx.fill();
+    }
+    // Münzen
+    coins.forEach((c,i)=>{
+      if(c.got) return;
+      const w = Math.abs(Math.cos(t*4 + i))*5 + 1.5;
+      ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.ellipse(c.x, c.y, w, 7, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 1; ctx.stroke();
+    });
+    // Gegner
+    enemies.forEach(e=>{
+      if(!e.alive) return;
+      ctx.fillStyle = '#ff3860'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(e.x, e.y, e.w, e.h, 6) : ctx.rect(e.x, e.y, e.w, e.h); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(e.x+4, e.y+4, 4, 4); ctx.fillRect(e.x+e.w-8, e.y+4, 4, 4);
+      ctx.fillStyle = '#14141c'; ctx.fillRect(e.x+5+(e.dir>0?1:0), e.y+5, 2, 2); ctx.fillRect(e.x+e.w-7+(e.dir>0?1:0), e.y+5, 2, 2);
+    });
+    // Spieler
+    if(!(p.inv > 0 && Math.floor(p.inv*12)%2 === 0)){
+      ctx.fillStyle = '#00f0ff'; ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#07030f'; ctx.fillRect(p.x + (p.face>0 ? 8 : 2), p.y+4, 3, 4); ctx.fillRect(p.x + (p.face>0 ? 3 : 8) - 0, p.y+4, 3, 4);
+      ctx.fillStyle = '#ff2bd6'; ctx.fillRect(p.x, p.y+p.h-4, p.w, 4);
+    }
+    ctx.restore();
+  }
+  function loop(ts){
+    if(!lastTime) lastTime = ts;
+    const dt = Math.min(0.033, (ts-lastTime)/1000); lastTime = ts;
+    if(!gamePaused){ if(!over) update(dt); draw(); }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function setKey(e, v){
+    const k = e.key;
+    if(k==='a'||k==='A'||k==='ArrowLeft') key.l = v;
+    else if(k==='d'||k==='D'||k==='ArrowRight') key.r = v;
+    else if(k==='w'||k==='W'||k==='ArrowUp'||k===' '){ key.j = v; if(v && !e.repeat) key.jp = true; }
+    else return false;
+    return true;
+  }
+  function onKeyDown(e){ if(gamePaused) return; if(setKey(e,true)) e.preventDefault(); }
+  function onKeyUp(e){ setKey(e,false); }
+  document.addEventListener('keydown', onKeyDown); document.addEventListener('keyup', onKeyUp);
+  const unbind = [];
+  const hold = (id, onDown, onUp)=>{
+    const el = document.getElementById(id);
+    const dn = e=>{ e.preventDefault(); onDown(); }, up = e=>{ e.preventDefault(); onUp(); };
+    el.addEventListener('touchstart', dn, {passive:false}); el.addEventListener('touchend', up, {passive:false}); el.addEventListener('touchcancel', up, {passive:false});
+    el.addEventListener('mousedown', dn); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+  };
+  hold('plL', ()=>{ key.l = true; }, ()=>{ key.l = false; });
+  hold('plR', ()=>{ key.r = true; }, ()=>{ key.r = false; });
+  hold('plJ', ()=>{ key.j = true; key.jp = true; }, ()=>{ key.j = false; });
+
+  reset();
+  rafId = requestAnimationFrame(loop);
+  return function stop(){
+    cancelAnimationFrame(rafId);
+    document.removeEventListener('keydown', onKeyDown); document.removeEventListener('keyup', onKeyUp);
+  };
+}
+
+/* =================================================================
+   SPACE SHOOTER — Wellen, Power-ups, Boss alle 5 Wellen
+================================================================= */
+function initShoot(area){
+  area.innerHTML = `
+    <div class="score">Punkte: <span id="shScore">0</span> &nbsp;|&nbsp; Welle <span id="shWave">1</span> &nbsp;|&nbsp; ❤️ <span id="shLives">3</span> &nbsp;|&nbsp; 🏆 <span id="shHigh">0</span></div>
+    <div class="game-stage" id="shootStage"><canvas id="shootCanvas" width="340" height="480"></canvas></div>
+    <div class="hint">Ziehen (Maus/Finger) oder WASD / Pfeile bewegen · Schüsse sind automatisch · Power-ups einsammeln: 🔵 Doppelschuss, 🟡 Schnellfeuer, 🟢 Schild, ❤️ Leben</div>
+  `;
+  const canvas = document.getElementById('shootCanvas');
+  const ctx = canvas.getContext('2d');
+  const goOverlay = createGameOverOverlay(document.getElementById('shootStage'));
+  const W = canvas.width, H = canvas.height;
+  let ship, bullets, enemies, ebullets, powers, parts, wave, queue, qT, score, lives, over, rafId, lastTime, shotT, waveBreak, stars, target;
+  const keys = {};
+  document.getElementById('shHigh').textContent = getHighscore('shoot');
+
+  function reset(){
+    ship = { x:W/2, y:H-60, r:12, inv:0, shield:0, dbl:0, rapid:0 };
+    bullets = []; enemies = []; ebullets = []; powers = []; parts = [];
+    wave = 0; score = 0; lives = 3; over = false; shotT = 0; waveBreak = 0.8; queue = []; qT = 0;
+    target = { x:ship.x, y:ship.y };
+    stars = Array.from({length:50}, ()=>({ x:Math.random()*W, y:Math.random()*H, s:20+Math.random()*60 }));
+    goOverlay.hide(); hud();
+    document.getElementById('shHigh').textContent = getHighscore('shoot');
+  }
+  function hud(){
+    document.getElementById('shScore').textContent = score;
+    document.getElementById('shWave').textContent = Math.max(1, wave);
+    document.getElementById('shLives').textContent = lives;
+  }
+  function startWave(){
+    wave++; hud(); queue = []; qT = 0;
+    if(wave % 5 === 0){
+      queue.push({ t:0.5, type:'boss', x:W/2 });
+      for(let i=0;i<4;i++) queue.push({ t:3 + i*0.9, type:'grunt', x:40 + Math.random()*(W-80) });
+    } else {
+      const n = 6 + wave*2;
+      for(let i=0;i<n;i++){
+        const r = Math.random();
+        const type = wave >= 3 && r < 0.2 ? 'shooter' : (wave >= 2 && r < 0.5 ? 'zig' : 'grunt');
+        queue.push({ t:0.3 + i*Math.max(0.35, 0.9 - wave*0.04), type, x:30 + Math.random()*(W-60) });
+      }
+    }
+  }
+  function spawnEnemy(q){
+    const sp = 55 + wave*4;
+    if(q.type === 'grunt') enemies.push({ type:'grunt', x:q.x, y:-14, r:11, hp:1, vy:sp+25, score:10 });
+    else if(q.type === 'zig') enemies.push({ type:'zig', x:q.x, y:-14, r:12, hp:2, vy:sp, x0:q.x, ph:Math.random()*6, score:20 });
+    else if(q.type === 'shooter') enemies.push({ type:'shooter', x:q.x, y:-16, r:14, hp:3, vy:70, stopY:70+Math.random()*60, fire:1.2, score:40 });
+    else enemies.push({ type:'boss', x:q.x, y:-60, r:34, hp:40+wave*8, max:40+wave*8, vy:60, dirx:1, fire:1.0, score:300 });
+  }
+  function boom(x, y, col, n){
+    for(let i=0;i<(n||8);i++){ const a = Math.random()*Math.PI*2, s = 40+Math.random()*120; parts.push({ x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, t:0.45, col }); }
+  }
+  function hitShip(){
+    if(ship.inv > 0 || over) return;
+    if(ship.shield > 0){ ship.shield = 0; ship.inv = 0.8; boom(ship.x, ship.y, '#6bf59a', 10); return; }
+    lives--; hud(); ship.inv = 1.8; boom(ship.x, ship.y, '#ff3860', 16);
+    ship.dbl = 0; ship.rapid = 0;
+    if(lives <= 0) finish();
+  }
+  function finish(){
+    over = true;
+    const hs = maybeUpdateHighscore('shoot', score);
+    document.getElementById('shHigh').textContent = hs;
+    goOverlay.show('Game Over', `Welle ${wave}, ${score} Punkte. (Highscore: ${hs})`, 'lose', reset);
+  }
+  function dropPower(x, y){
+    const r = Math.random();
+    if(r > 0.16) return;
+    const types = ['dbl','rapid','shield','life'];
+    const w = [0.35,0.3,0.25,0.1]; let acc = 0, pick = 'dbl', q = Math.random();
+    for(let i=0;i<4;i++){ acc += w[i]; if(q <= acc){ pick = types[i]; break; } }
+    powers.push({ type:pick, x, y, vy:70 });
+  }
+
+  function update(dt){
+    // Bewegung: Zielposition (Zeiger) + Tastatur
+    const ks = 260*dt;
+    if(keys.l) target.x -= ks; if(keys.r) target.x += ks;
+    if(keys.u) target.y -= ks; if(keys.d) target.y += ks;
+    target.x = Math.max(16, Math.min(W-16, target.x)); target.y = Math.max(H*0.35, Math.min(H-24, target.y));
+    ship.x += (target.x - ship.x) * Math.min(1, dt*14); ship.y += (target.y - ship.y) * Math.min(1, dt*14);
+    if(ship.inv > 0) ship.inv -= dt;
+    ['dbl','rapid'].forEach(k=>{ if(ship[k] > 0) ship[k] -= dt; });
+    // Schüsse
+    shotT -= dt;
+    if(shotT <= 0){
+      shotT = ship.rapid > 0 ? 0.1 : 0.2;
+      if(ship.dbl > 0){ bullets.push({ x:ship.x-7, y:ship.y-10 }, { x:ship.x+7, y:ship.y-10 }); }
+      else bullets.push({ x:ship.x, y:ship.y-12 });
+    }
+    bullets.forEach(b=>{ b.y -= 540*dt; });
+    bullets = bullets.filter(b=>b.y > -10);
+    // Wellen
+    if(!queue.length && !enemies.length){
+      waveBreak -= dt;
+      if(waveBreak <= 0){ startWave(); waveBreak = 1.4; }
+    } else {
+      qT += dt;
+      while(queue.length && queue[0].t <= qT) spawnEnemy(queue.shift());
+    }
+    // Gegner
+    enemies.forEach(e=>{
+      if(e.type === 'grunt'){ e.y += e.vy*dt; }
+      else if(e.type === 'zig'){ e.y += e.vy*dt; e.ph += dt*3; e.x = e.x0 + Math.sin(e.ph)*55; }
+      else if(e.type === 'shooter'){
+        if(e.y < e.stopY) e.y += e.vy*dt;
+        e.fire -= dt;
+        if(e.fire <= 0 && e.y >= e.stopY){ e.fire = 1.5; ebullets.push({ x:e.x, y:e.y+12, vx:0, vy:190 }); }
+      } else {
+        if(e.y < 90) e.y += e.vy*dt;
+        e.x += e.dirx*70*dt; if(e.x < 50){ e.x = 50; e.dirx = 1; } if(e.x > W-50){ e.x = W-50; e.dirx = -1; }
+        e.fire -= dt;
+        if(e.fire <= 0 && e.y >= 80){
+          e.fire = Math.max(0.7, 1.3 - wave*0.02);
+          for(let k=-2;k<=2;k++) ebullets.push({ x:e.x, y:e.y+30, vx:k*60, vy:170 });
+        }
+      }
+    });
+    // Treffer: Schüsse -> Gegner
+    bullets.forEach(b=>{
+      for(const e of enemies){
+        if(e.hp <= 0) continue;
+        if(Math.hypot(e.x-b.x, e.y-b.y) < e.r + 4){ e.hp--; b.y = -99; boom(b.x, b.y, '#9fd8ff', 2); break; }
+      }
+    });
+    enemies.forEach(e=>{
+      if(e.hp <= 0){
+        score += e.score; boom(e.x, e.y, e.type==='boss' ? '#ffd166' : '#ff9d5c', e.type==='boss' ? 40 : 12);
+        if(e.type === 'boss') powers.push({ type:'life', x:e.x, y:e.y, vy:60 }); else dropPower(e.x, e.y);
+        hud();
+      }
+    });
+    enemies = enemies.filter(e=>e.hp > 0 && e.y < H+30);
+    // Gegner/Geschosse -> Schiff
+    enemies.forEach(e=>{ if(Math.hypot(e.x-ship.x, e.y-ship.y) < e.r + ship.r - 2){ if(e.type !== 'boss') e.hp = 0; hitShip(); } });
+    ebullets.forEach(b=>{ b.x += b.vx*dt; b.y += b.vy*dt; if(Math.hypot(b.x-ship.x, b.y-ship.y) < ship.r+3){ b.y = H+99; hitShip(); } });
+    ebullets = ebullets.filter(b=>b.y < H+20 && b.x > -20 && b.x < W+20);
+    // Power-ups
+    powers.forEach(pw=>{
+      pw.y += pw.vy*dt;
+      if(Math.hypot(pw.x-ship.x, pw.y-ship.y) < 18){
+        pw.y = H+99;
+        if(pw.type==='dbl') ship.dbl = 12; else if(pw.type==='rapid') ship.rapid = 12; else if(pw.type==='shield') ship.shield = 1;
+        else if(pw.type==='life'){ lives = Math.min(5, lives+1); hud(); }
+      }
+    });
+    powers = powers.filter(pw=>pw.y < H+20);
+    parts.forEach(q=>{ q.x += q.vx*dt; q.y += q.vy*dt; q.t -= dt; }); parts = parts.filter(q=>q.t > 0);
+    stars.forEach(s=>{ s.y += s.s*dt; if(s.y > H){ s.y = 0; s.x = Math.random()*W; } });
+  }
+
+  function draw(){
+    ctx.fillStyle = '#05020c'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; stars.forEach(s=>ctx.fillRect(s.x, s.y, s.s > 50 ? 2 : 1, s.s > 50 ? 2 : 1));
+    // Power-ups
+    const pc = { dbl:'#4aa8ff', rapid:'#ffd166', shield:'#6bf59a', life:'#ff3860' };
+    powers.forEach(pw=>{ ctx.fillStyle = pc[pw.type]; ctx.beginPath(); ctx.arc(pw.x, pw.y, 8, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); });
+    // Gegner
+    enemies.forEach(e=>{
+      if(e.type === 'grunt'){ ctx.fillStyle = '#ff3860'; ctx.beginPath(); ctx.moveTo(e.x, e.y+e.r); ctx.lineTo(e.x-e.r, e.y-e.r+2); ctx.lineTo(e.x+e.r, e.y-e.r+2); ctx.closePath(); ctx.fill(); }
+      else if(e.type === 'zig'){ ctx.fillStyle = '#ff9d5c'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#14141c'; ctx.fillRect(e.x-5, e.y-2, 3, 4); ctx.fillRect(e.x+2, e.y-2, 3, 4); }
+      else if(e.type === 'shooter'){ ctx.fillStyle = '#c084fc'; ctx.fillRect(e.x-e.r, e.y-e.r+3, e.r*2, e.r*1.5); ctx.fillStyle = '#ff2bd6'; ctx.fillRect(e.x-3, e.y+e.r-2, 6, 7); }
+      else {
+        ctx.fillStyle = '#8b5cf6'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#ff3860'; ctx.beginPath(); ctx.arc(e.x-10, e.y-4, 5, 0, Math.PI*2); ctx.arc(e.x+10, e.y-4, 5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#03010a'; ctx.fillRect(e.x-30, e.y-e.r-12, 60, 6);
+        ctx.fillStyle = '#ff3860'; ctx.fillRect(e.x-30, e.y-e.r-12, 60*Math.max(0, e.hp/e.max), 6);
+      }
+    });
+    // Geschosse
+    ctx.fillStyle = '#7ff8ff'; bullets.forEach(b=>ctx.fillRect(b.x-1.5, b.y-6, 3, 10));
+    ctx.fillStyle = '#ff6b86'; ebullets.forEach(b=>{ ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI*2); ctx.fill(); });
+    // Schiff
+    if(!(ship.inv > 0 && Math.floor(ship.inv*12)%2 === 0)){
+      ctx.fillStyle = '#00f0ff';
+      ctx.beginPath(); ctx.moveTo(ship.x, ship.y-14); ctx.lineTo(ship.x-12, ship.y+12); ctx.lineTo(ship.x, ship.y+6); ctx.lineTo(ship.x+12, ship.y+12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ff2bd6'; ctx.fillRect(ship.x-2, ship.y+6, 4, 6+Math.random()*4);
+    }
+    if(ship.shield > 0){ ctx.strokeStyle = 'rgba(107,245,154,0.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ship.x, ship.y, 20, 0, Math.PI*2); ctx.stroke(); }
+    parts.forEach(q=>{ ctx.globalAlpha = Math.max(0, q.t*2); ctx.fillStyle = q.col; ctx.fillRect(q.x-2, q.y-2, 4, 4); }); ctx.globalAlpha = 1;
+    // Anzeige aktiver Power-ups
+    ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#c5cce0';
+    let tx = 8; const tags = [];
+    if(ship.dbl > 0) tags.push('🔵 '+Math.ceil(ship.dbl)+'s'); if(ship.rapid > 0) tags.push('🟡 '+Math.ceil(ship.rapid)+'s'); if(ship.shield > 0) tags.push('🟢 Schild');
+    tags.forEach(t=>{ ctx.fillText(t, tx, H-8); tx += 62; });
+    if(waveBreak > 0 && !enemies.length && !queue.length && !over){ ctx.textAlign = 'center'; ctx.font = '16px Orbitron, sans-serif'; ctx.fillStyle = '#7ff8ff'; ctx.fillText('Welle ' + (wave+1) + ((wave+1)%5===0 ? ' — BOSS!' : ''), W/2, H/2); }
+  }
+  function loop(ts){
+    if(!lastTime) lastTime = ts;
+    const dt = Math.min(0.033, (ts-lastTime)/1000); lastTime = ts;
+    if(!gamePaused){ if(!over) update(dt); draw(); }
+    rafId = requestAnimationFrame(loop);
+  }
+  function setKey(e, v){
+    const k = e.key;
+    if(k==='a'||k==='A'||k==='ArrowLeft') keys.l = v;
+    else if(k==='d'||k==='D'||k==='ArrowRight') keys.r = v;
+    else if(k==='w'||k==='W'||k==='ArrowUp') keys.u = v;
+    else if(k==='s'||k==='S'||k==='ArrowDown') keys.d = v;
+    else return false;
+    return true;
+  }
+  function onKeyDown(e){ if(gamePaused) return; if(setKey(e,true)) e.preventDefault(); }
+  function onKeyUp(e){ setKey(e,false); }
+  document.addEventListener('keydown', onKeyDown); document.addEventListener('keyup', onKeyUp);
+  function pointer(e){
+    const r = canvas.getBoundingClientRect();
+    target.x = (e.clientX - r.left) * (W/r.width);
+    target.y = (e.clientY - r.top) * (H/r.height) - 30;      // Schiff etwas oberhalb des Fingers
+  }
+  canvas.addEventListener('pointermove', pointer); canvas.addEventListener('pointerdown', pointer);
+
+  reset();
+  rafId = requestAnimationFrame(loop);
+  return function stop(){
+    cancelAnimationFrame(rafId);
+    document.removeEventListener('keydown', onKeyDown); document.removeEventListener('keyup', onKeyUp);
+    canvas.removeEventListener('pointermove', pointer); canvas.removeEventListener('pointerdown', pointer);
+  };
+}
+
+/* =================================================================
+   SPOOKY SKELETON — Unity-WebGL-Spiel (Ordner "spooky-skeleton")
+   Wird nur beim Öffnen geladen und beim Schließen wieder entfernt.
+================================================================= */
+function initSpooky(area){
+  area.innerHTML = `
+    <div class="unity-wrap"><iframe id="unityFrame" src="spooky-skeleton/index.html" title="Spooky Skeleton" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div>
+    <div class="hint">Steuerung: A / D oder ← → laufen · Leertaste springen. Am Handy erscheinen Touch-Tasten (am besten quer halten). Beim ersten Start lädt das Spiel ca. 21 MB.</div>
+    <div class="touch-controls" style="justify-content:center;">
+      <button class="back-btn" id="unityFs">⛶ Vollbild</button>
+    </div>
+  `;
+  const frame = document.getElementById('unityFrame');
+  document.getElementById('unityFs').onclick = ()=>{
+    const req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if(req) try{ req.call(frame); }catch(e){}
+  };
+  setTimeout(()=>{ try{ frame.focus(); }catch(e){} }, 300);
+  return function stop(){
+    try{ frame.src = 'about:blank'; }catch(e){}     // Spiel beenden, Speicher freigeben
   };
 }
 
