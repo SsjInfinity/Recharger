@@ -1493,6 +1493,45 @@
   .td-info b{ color:var(--cyan); }
   .td-bar .td-btn{ flex:1 1 56px; min-width:56px; padding:6px 4px; font-size:0.74rem; }
   .td-bar .td-btn.wide{ flex:1 1 100%; }
+
+  /* ---------- Bild zuschneiden ---------- */
+  .crop-modal{ width:min(94vw, 460px); text-align:center; }
+  .crop-modal canvas{ border-radius:10px; border:1px solid rgba(255,255,255,0.2); touch-action:none; cursor:grab; max-width:100%; }
+  .crop-controls{ display:flex; align-items:center; gap:10px; margin:12px 0; }
+  .crop-controls input[type=range]{ flex:1; accent-color:var(--cyan); }
+  .crop-actions{ display:flex; gap:10px; justify-content:center; }
+
+  /* ---------- Cookie Clicker ---------- */
+  .ck-top{ text-align:center; width:100%; }
+  .ck-count{ font-family:'Orbitron',sans-serif; font-size:1.7rem; color:var(--amber); text-shadow:0 0 14px rgba(255,192,71,0.5); }
+  .ck-cps{ color:var(--text-dim); font-size:0.9rem; }
+  .ck-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; align-items:start; }
+  .ck-left{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .ck-cookie-wrap{ position:relative; width:min(100%, 300px); aspect-ratio:1; }
+  .ck-cookie{ width:100%; height:100%; padding:0; border:none; background:none; cursor:pointer; filter:drop-shadow(0 10px 22px rgba(255,160,40,0.35)); transition:transform .08s; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .ck-cookie:hover{ transform:scale(1.03); }
+  .ck-cookie.hit{ animation:ckHit .14s ease-out; }
+  @keyframes ckHit{ 0%{ transform:scale(0.92); } 100%{ transform:scale(1); } }
+  .ck-pop{ position:absolute; pointer-events:none; font-family:'Orbitron',sans-serif; font-size:0.9rem; color:#fff3c4; text-shadow:0 0 8px rgba(0,0,0,0.8); animation:ckPop .9s ease-out forwards; z-index:3; }
+  @keyframes ckPop{ from{ opacity:1; transform:translate(-50%,0); } to{ opacity:0; transform:translate(-50%,-60px); } }
+  .ck-golden{ position:absolute; font-size:2.6rem; cursor:pointer; filter:drop-shadow(0 0 14px gold) hue-rotate(-10deg) saturate(2); animation:ckGold 1s ease-in-out infinite alternate; z-index:4; }
+  @keyframes ckGold{ from{ transform:scale(0.9) rotate(-8deg); } to{ transform:scale(1.15) rotate(8deg); } }
+  .ck-info{ font-size:0.78rem; color:var(--text-dim); text-align:center; }
+  .ck-h{ font-family:'Orbitron',sans-serif; font-size:0.72rem; color:var(--text-dim); margin:4px 0 6px; }
+  .ck-right{ max-height:62vh; overflow-y:auto; padding-right:4px; }
+  .ck-shop, .ck-ups{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .ck-row, .ck-up{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); cursor:pointer; text-align:left; font-family:'Rajdhani',sans-serif; transition:border-color .15s, transform .1s; }
+  .ck-row:hover, .ck-up:hover{ border-color:var(--cyan); }
+  .ck-row.off, .ck-up.off{ opacity:0.45; }
+  .ck-ic{ font-size:1.4rem; }
+  .ck-nm{ flex:1; display:flex; flex-direction:column; line-height:1.15; }
+  .ck-nm small, .ck-up small{ color:var(--text-dim); font-size:0.72rem; }
+  .ck-n{ font-family:'Orbitron',sans-serif; font-size:0.9rem; color:var(--cyan); min-width:2ch; text-align:right; }
+  .ck-c{ font-family:'Orbitron',sans-serif; font-size:0.72rem; color:var(--amber); min-width:6ch; text-align:right; }
+  .ck-up{ flex-wrap:wrap; }
+  .ck-up b{ flex:1; }
+  @media (max-width:720px){ .ck-grid{ grid-template-columns:1fr; } .ck-right{ max-height:none; } }
+
 </style>
 </head>
 <body>
@@ -1715,6 +1754,7 @@
       <button data-game="shoot"><span class="g-icon">🚀</span> Space Shooter</button>
       <button data-game="race"><span class="g-icon">🏎️</span> Neon Racer</button>
       <button data-game="td"><span class="g-icon">🛡️</span> Tower Defense</button>
+      <button data-game="cookie"><span class="g-icon">🍪</span> Cookie Clicker</button>
       <button data-game="spooky"><span class="g-icon">💀</span> Spooky Skeleton</button>
     </div>
     <div class="no-results" id="gameNoResults" style="display:none;">Keine Spiele gefunden — versuche einen anderen Begriff.</div>
@@ -1796,6 +1836,15 @@
     <div id="profBody"></div>
   </div>
 </div>
+<div class="overlay" id="cropModal">
+  <div class="modal crop-modal">
+    <h2 id="cropTitle">Bild zuschneiden</h2>
+    <canvas id="cropCanvas" width="300" height="300"></canvas>
+    <div class="crop-controls"><span>🔍</span><input type="range" id="cropZoom" min="100" max="400" value="100" aria-label="Zoom"></div>
+    <div class="hint" style="margin-bottom:10px;">Bild mit Finger oder Maus verschieben, mit Regler, Mausrad oder zwei Fingern zoomen.</div>
+    <div class="crop-actions"><button class="back-btn" id="cropCancel">Abbrechen</button><button class="btn primary" id="cropOk">✂️ Zuschneiden</button></div>
+  </div>
+</div>
 <div id="toastBox"></div>
 
 <!-- Rangliste -->
@@ -1815,6 +1864,7 @@
       <option value="shoot">🚀 Space Shooter — Punkte</option>
       <option value="race">🏎️ Neon Racer — Punkte</option>
       <option value="td">🛡️ Tower Defense — Punkte</option>
+      <option value="cookie">🍪 Cookie Clicker — Kekse</option>
       <option value="war">⚔️ War of Stickmen — Level</option>
     </select>
     <div class="rank-list" id="rankList"></div>
@@ -1911,7 +1961,7 @@ function maybeUpdateHighscore(key, val){
 }
 
 /* ---------------- Rangliste ---------------- */
-const RANK_UNITS = { snake:'Pkt.', fight:'Siege', blast:'Pkt.', merge:'Pkt.', drop:'Pkt.', war:'Level', pong:'Pkt.', mine:'Pkt.', plat:'Pkt.', shoot:'Pkt.', race:'Pkt.', td:'Pkt.' };
+const RANK_UNITS = { snake:'Pkt.', fight:'Siege', blast:'Pkt.', merge:'Pkt.', drop:'Pkt.', war:'Level', pong:'Pkt.', mine:'Pkt.', plat:'Pkt.', shoot:'Pkt.', race:'Pkt.', td:'Pkt.', cookie:'Kekse' };
 function renderRank(){
   const game = document.getElementById('rankGameSelect').value;
   const list = document.getElementById('rankList');
@@ -2600,7 +2650,8 @@ const titles = {
   plat:'Platformer',
   shoot:'Space Shooter',
   race:'Neon Racer',
-  td:'Tower Defense'
+  td:'Tower Defense',
+  cookie:'Cookie Clicker'
 };
 
 function openGame(key){
@@ -2629,6 +2680,7 @@ function openGame(key){
   if(key==='shoot') currentStop = initShoot(area);
   if(key==='race') currentStop = initRace(area);
   if(key==='td') currentStop = initTD(area);
+  if(key==='cookie') currentStop = initCookie(area);
 }
 
 /* =================================================================
@@ -6703,8 +6755,8 @@ function initShoot(area){
 function initRace(area){
   area.innerHTML = `
     <div class="score">Strecke: <span id="rcDist">0</span> m &nbsp;|&nbsp; Tempo: <span id="rcSpd">0</span> km/h &nbsp;|&nbsp; 🏆 <span id="rcHigh">0</span></div>
-    <div class="game-stage" id="raceStage"><canvas id="raceCanvas" width="320" height="480"></canvas></div>
-    <div class="hint">← → / A D lenken · Finger links/rechts ziehen · Autos umfahren, Münzen sammeln, knapp vorbeifahren gibt Bonus!</div>
+    <div class="game-stage" id="raceStage"><canvas id="raceCanvas" width="480" height="320"></canvas></div>
+    <div class="hint">← → / A D lenken · am Handy Tasten oder Finger links/rechts halten · Autos umfahren, Münzen sammeln, knapp vorbeifahren gibt Bonus!</div>
     <div class="touch-controls" style="justify-content:center;">
       <div class="touch-pad"><button class="touch-btn" id="rcL">◀</button><button class="touch-btn" id="rcR">▶</button></div>
     </div>
@@ -6712,88 +6764,206 @@ function initRace(area){
   const canvas = document.getElementById('raceCanvas');
   const ctx = canvas.getContext('2d');
   const goOverlay = createGameOverOverlay(document.getElementById('raceStage'));
-  const W = canvas.width, H = canvas.height, ROAD_L = 50, ROAD_R = W-50;
-  let car, cars, coins, speed, dist, score, over, rafId, lastTime, spawnT, coinT, mark, bonus, side;
+  const W = canvas.width, H = canvas.height;
+  // Pseudo-3D-Straße: Segmente mit Kurve und Höhe, perspektivisch projiziert
+  const segL = 200, roadW = 2000, rumbleN = 3, drawN = 150, camH = 1000, LANES = 3;
+  const camDepth = 1 / Math.tan((100/2) * Math.PI/180), playerZ = camH * camDepth;
+  const MAXV = 12000, ACC = MAXV/4;
+  const LEN = 1500, trackLen = LEN * segL;
+  const hill = n=>700*Math.sin(2*Math.PI*3*n/LEN) + 280*Math.sin(2*Math.PI*8*n/LEN + 1.2);
+  const bend = n=>3.6*Math.sin(2*Math.PI*4*n/LEN) + 1.8*Math.sin(2*Math.PI*9*n/LEN + 0.8);
+  const segs = [];
+  for(let n=0;n<LEN;n++){
+    segs.push({ index:n, curve:bend(n), light:Math.floor(n/rumbleN)%2 === 0, cars:[],
+      p1:{ world:{ y:hill(n),   z:n*segL },     camera:{}, screen:{} },
+      p2:{ world:{ y:hill(n+1), z:(n+1)*segL }, camera:{}, screen:{} } });
+  }
+  const segAt = z=>segs[((Math.floor(z/segL) % LEN) + LEN) % LEN];
+  const wrap = d=>{ d = d % trackLen; if(d > trackLen/2) d -= trackLen; if(d < -trackLen/2) d += trackLen; return d; };
+  // Skyline (feste Gebäude, die sich mit der Kurve verschieben)
+  const city = Array.from({length:30}, (_,i)=>({ x:i*34, w:18+((i*7)%14), h:14+((i*13)%34), lit:(i%3) }));
   const keys = {};
+  let pos, playerX, speed, dist, bonus, cars, coins, over, rafId, lastTime, skyX, t, crash, popups, finished;
   document.getElementById('rcHigh').textContent = getHighscore('race');
 
   function reset(){
-    car = { x:W/2, y:H-90, w:26, h:46 };
-    cars = []; coins = []; speed = 230; dist = 0; score = 0; bonus = KeepScore.take('race'); over = false;
-    spawnT = 0.8; coinT = 2; mark = 0;
-    side = Array.from({length:14}, (_,i)=>({ y:i*40, h:8+Math.random()*16, l:Math.random()<0.5 }));
+    pos = 0; playerX = 0; speed = 0; dist = 0; bonus = KeepScore.take('race'); over = false; skyX = 0; t = 0; crash = 0; popups = []; finished = false;
+    cars = []; coins = [];
+    for(let i=0;i<10;i++) cars.push(newCar(40 + Math.random()*(LEN-60)));
+    for(let i=0;i<14;i++) coins.push({ z:(30 + Math.random()*(LEN-40))*segL, offset:(Math.random()*1.6-0.8), got:false });
     goOverlay.hide(); hud();
     document.getElementById('rcHigh').textContent = getHighscore('race');
   }
+  function newCar(segAhead){
+    const lanes = [-0.66, -0.22, 0.22, 0.66];
+    return { z:(pos + playerZ + segAhead*segL) % trackLen, offset:lanes[Math.floor(Math.random()*4)] + (Math.random()*0.12-0.06),
+      speed:MAXV*(0.16 + Math.random()*0.30), col:['#ff3860','#ff2bd6','#ffb020','#8b5cf6','#4aa8ff'][Math.floor(Math.random()*5)], passed:false };
+  }
   function hud(){
     document.getElementById('rcDist').textContent = Math.floor(dist);
-    document.getElementById('rcSpd').textContent = Math.round(speed*0.5);
+    document.getElementById('rcSpd').textContent = Math.round(speed*0.024);
   }
   function total(){ return Math.floor(dist) + bonus; }
   function finish(){
-    over = true;
-    score = total();
+    if(finished) return;
+    finished = true; over = true;
+    const score = total();
     const hs = maybeUpdateHighscore('race', score);
     Profile.result('race', { score });
     document.getElementById('rcHigh').textContent = hs;
     goOverlay.show('Crash!', `${Math.floor(dist)} m gefahren, ${score} Punkte. (Highscore: ${hs})`, 'lose', reset);
   }
+
   function update(dt){
-    speed = Math.min(720, speed + 9*dt);
-    dist += speed*dt/20;
-    // Lenken
-    const steer = 250;
-    if(keys.l) car.x -= steer*dt; if(keys.r) car.x += steer*dt;
-    car.x = Math.max(ROAD_L + car.w/2 + 3, Math.min(ROAD_R - car.w/2 - 3, car.x));
+    t += dt;
+    const top = Math.min(MAXV, 6500 + dist*9);
+    if(speed < top) speed = Math.min(top, speed + ACC*dt); else speed = Math.max(top, speed - ACC*dt);
+    const seg = segAt(pos + playerZ), speedPct = speed/MAXV, dx = dt*2*speedPct;
+    if(keys.l) playerX -= dx;
+    if(keys.r) playerX += dx;
+    playerX -= dx*speedPct*seg.curve*0.38;                       // Fliehkraft in Kurven
+    if(playerX < -1 || playerX > 1) speed = Math.max(MAXV*0.2, speed - (MAXV/1.6)*dt);   // neben der Straße bremst es
+    if(Math.abs(playerX) > 1.65 && !over){ crash = 0.5; finish(); }           // Leitplanke: zu weit neben der Straße
+    playerX = Math.max(-2.2, Math.min(2.2, playerX));
+    skyX += seg.curve*speedPct*dt*60;
+    pos += speed*dt; if(pos >= trackLen) pos -= trackLen;
+    dist += speed*dt/150;
+
     // Verkehr
-    spawnT -= dt;
-    if(spawnT <= 0){
-      spawnT = Math.max(0.32, 1.0 - speed/900) * (0.7 + Math.random()*0.6);
-      const x = ROAD_L + 20 + Math.random()*(ROAD_R-ROAD_L-40);
-      cars.push({ x, y:-60, w:26, h:46, v:speed*(0.35 + Math.random()*0.2), col:['#ff3860','#ff2bd6','#ffb020','#8b5cf6'][Math.floor(Math.random()*4)], pass:false });
-    }
-    coinT -= dt;
-    if(coinT <= 0){ coinT = 1.6 + Math.random()*1.6; coins.push({ x:ROAD_L + 20 + Math.random()*(ROAD_R-ROAD_L-40), y:-20 }); }
-    cars.forEach(c=>{ c.y += (speed - c.v)*dt; });
-    coins.forEach(c=>{ c.y += speed*dt; });
-    mark += speed*dt;
-    side.forEach(s=>{ s.y += speed*dt*0.9; if(s.y > H){ s.y = -20; s.h = 8+Math.random()*16; s.l = Math.random()<0.5; } });
-    // Kollisionen
-    for(const c of cars){
-      if(Math.abs(c.x - car.x) < (c.w+car.w)/2 - 3 && Math.abs(c.y - car.y) < (c.h+car.h)/2 - 4){ return finish(); }
-      if(!c.pass && c.y > car.y + car.h/2){
-        c.pass = true;
-        if(Math.abs(c.x - car.x) < (c.w+car.w)/2 + 14) bonus += 25;      // knapp vorbei
-      }
-    }
-    coins.forEach(c=>{ if(Math.abs(c.x-car.x) < 20 && Math.abs(c.y-car.y) < 28){ c.y = H+99; bonus += 50; } });
-    cars = cars.filter(c=>c.y < H+60); coins = coins.filter(c=>c.y < H+30);
+    const wanted = Math.min(20, 10 + Math.floor(dist/260));
+    while(cars.length < wanted) cars.push(newCar(70 + Math.random()*500));
+    cars.forEach(c=>{
+      c.z = (c.z + c.speed*dt) % trackLen;
+      const dz = wrap(c.z - (pos + playerZ));
+      if(dz < -segL*25){ Object.assign(c, newCar(80 + Math.random()*600)); return; }
+      if(!c.passed && dz < -segL*0.9){ c.passed = true; if(Math.abs(c.offset - playerX) < 0.55){ bonus += 25; popups.push({ t:0.8, txt:'+25 knapp!' }); } }
+      if(Math.abs(dz) < segL*0.9 && Math.abs(c.offset - playerX) < 0.3 && !over){ crash = 0.5; finish(); }
+    });
+    coins.forEach(c=>{
+      const dz = wrap(c.z - (pos + playerZ));
+      if(dz < -segL*10 && c.got){ c.got = false; c.z = (pos + playerZ + (60 + Math.random()*600)*segL) % trackLen; c.offset = Math.random()*1.6 - 0.8; }
+      if(!c.got && Math.abs(dz) < segL && Math.abs(c.offset - playerX) < 0.3){ c.got = true; bonus += 50; popups.push({ t:0.8, txt:'+50' }); }
+    });
+    popups.forEach(p=>{ p.t -= dt; }); popups = popups.filter(p=>p.t > 0);
     hud();
   }
-  function drawCar(x, y, w, h, col, player){
-    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x-w/2, y-h/2, w, h, 6) : ctx.rect(x-w/2, y-h/2, w, h); ctx.fill();
-    ctx.fillStyle = 'rgba(10,5,24,0.8)'; ctx.fillRect(x-w/2+4, y-h/2+(player ? 8 : 24), w-8, 11);
-    ctx.fillStyle = player ? '#fff6c2' : '#ff6b6b'; ctx.fillRect(x-w/2+3, y-h/2+(player ? 1 : h-4), 6, 3); ctx.fillRect(x+w/2-9, y-h/2+(player ? 1 : h-4), 6, 3);
+
+  /* ---------------- Zeichnen ---------------- */
+  function project(p, camX, camY, camZ){
+    p.camera.x = -camX; p.camera.y = p.world.y - camY; p.camera.z = p.world.z - camZ;
+    p.screen.scale = camDepth / p.camera.z;
+    p.screen.x = Math.round(W/2 + p.screen.scale*p.camera.x*W/2);
+    p.screen.y = Math.round(H/2 - p.screen.scale*p.camera.y*H/2);
+    p.screen.w = Math.round(p.screen.scale*roadW*W/2);
   }
-  function draw(){
-    ctx.fillStyle = '#12082a'; ctx.fillRect(0,0,W,H);
-    // Seitenlichter
-    side.forEach(s=>{ ctx.fillStyle = 'rgba(0,240,255,0.5)'; ctx.fillRect(s.l ? 12 : W-22, s.y, 10, s.h); ctx.fillStyle = 'rgba(255,43,214,0.35)'; ctx.fillRect(s.l ? W-22 : 12, s.y+14, 10, s.h*0.6); });
-    // Straße
-    ctx.fillStyle = '#1b1b26'; ctx.fillRect(ROAD_L, 0, ROAD_R-ROAD_L, H);
-    ctx.fillStyle = '#00f0ff'; ctx.fillRect(ROAD_L-3, 0, 3, H); ctx.fillRect(ROAD_R, 0, 3, H);
-    ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    for(let i=-1;i<14;i++){ const y = ((i*70 + mark) % (H+70)) - 20; ctx.fillRect(W/2-2, y, 4, 34); ctx.fillRect(ROAD_L+(ROAD_R-ROAD_L)/4-1, y, 2, 20); ctx.fillRect(ROAD_R-(ROAD_R-ROAD_L)/4-1, y, 2, 20); }
-    coins.forEach(c=>{ ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(c.x, c.y, 8, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 1.5; ctx.stroke(); });
-    cars.forEach(c=>drawCar(c.x, c.y, c.w, c.h, c.col, false));
-    drawCar(car.x, car.y, car.w, car.h, '#00f0ff', true);
-    // Geschwindigkeitsstreifen
-    if(speed > 450){ ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1; for(let i=0;i<8;i++){ const x = ROAD_L + ((i*53 + mark*0.5) % (ROAD_R-ROAD_L)); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } }
+  const poly = (x1,y1,x2,y2,x3,y3,x4,y4,col)=>{ ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); };
+  function drawSky(){
+    const g = ctx.createLinearGradient(0,0,0,H*0.55);
+    g.addColorStop(0,'#07031a'); g.addColorStop(0.55,'#2a0b4d'); g.addColorStop(1,'#ff2bd6');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    const sx = W*0.5 - skyX*0.35, sy = H*0.42;
+    const sg = ctx.createLinearGradient(0, sy-40, 0, sy+40);
+    sg.addColorStop(0,'#ffe45a'); sg.addColorStop(1,'#ff2bd6');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(((sx % (W*1.4)) + W*1.4) % (W*1.4) - W*0.2, sy, 42, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#2a0b4d';
+    for(let i=0;i<5;i++) ctx.fillRect(0, sy + 4 + i*9, W, 2 + i);        // Streifen auf der Sonne (wirken wie Sonnenuntergang)
+    ctx.fillStyle = '#0e0624';
+    city.forEach(b=>{
+      const x = (((b.x - skyX*0.6) % (W+60)) + (W+60)) % (W+60) - 30;
+      ctx.fillRect(x, H*0.5 - b.h, b.w, b.h + 4);
+      ctx.fillStyle = b.lit ? 'rgba(0,240,255,0.55)' : 'rgba(255,43,214,0.45)';
+      ctx.fillRect(x+3, H*0.5 - b.h + 4, 2, 2); ctx.fillRect(x+b.w-6, H*0.5 - b.h + 9, 2, 2);
+      ctx.fillStyle = '#0e0624';
+    });
+  }
+  function drawBackCar(x, y, w, col, glow){
+    const h = w*0.6;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(x - w*0.55, y - h*0.06, w*1.1, h*0.12);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w/2, y - h, w, h*0.82, w*0.1) : ctx.rect(x - w/2, y - h, w, h*0.82); ctx.fill();
+    ctx.fillStyle = 'rgba(8,4,20,0.85)'; ctx.fillRect(x - w*0.38, y - h*0.9, w*0.76, h*0.28);
+    ctx.fillStyle = '#10101a'; ctx.fillRect(x - w*0.52, y - h*0.2, w*0.18, h*0.2); ctx.fillRect(x + w*0.34, y - h*0.2, w*0.18, h*0.2);
+    ctx.fillStyle = glow || '#ff4b4b'; ctx.fillRect(x - w*0.46, y - h*0.5, w*0.2, h*0.12); ctx.fillRect(x + w*0.26, y - h*0.5, w*0.2, h*0.12);
+  }
+  function render(){
+    drawSky();
+    const base = segAt(pos), basePct = (pos % segL)/segL;
+    const pSeg = segAt(pos + playerZ), pPct = ((pos + playerZ) % segL)/segL;
+    const playerY = pSeg.p1.world.y + (pSeg.p2.world.y - pSeg.p1.world.y)*pPct;
+    segs.forEach(s=>{ s.cars.length = 0; });
+    cars.forEach(c=>{ segAt(c.z).cars.push({ kind:'car', c }); });
+    coins.forEach(c=>{ if(!c.got) segAt(c.z).cars.push({ kind:'coin', c }); });
+    let maxy = H, x = 0, dx = -(base.curve*basePct);
+    for(let n=0;n<drawN;n++){
+      const seg = segs[(base.index + n) % LEN];
+      const looped = seg.index < base.index;
+      const cz = pos - (looped ? trackLen : 0);
+      project(seg.p1, playerX*roadW - x,      playerY + camH, cz);
+      project(seg.p2, playerX*roadW - x - dx, playerY + camH, cz);
+      x += dx; dx += seg.curve;
+      seg.clip = maxy; seg.vis = false;
+      if(seg.p1.camera.z <= camDepth || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxy) continue;
+      seg.vis = true;
+      const p1 = seg.p1.screen, p2 = seg.p2.screen;
+      const fog = 1 / Math.exp(Math.pow(n/drawN*2.6, 2));
+      const rumble = seg.light ? '#00f0ff' : '#ff2bd6';
+      const road = seg.light ? '#36364d' : '#2d2d42', grass = seg.light ? '#21104d' : '#180b3a';
+      const r1 = p1.w/Math.max(6, 2*LANES), r2 = p2.w/Math.max(6, 2*LANES);
+      ctx.fillStyle = grass; ctx.fillRect(0, p2.y, W, p1.y - p2.y);
+      poly(p1.x - p1.w - r1, p1.y, p1.x - p1.w, p1.y, p2.x - p2.w, p2.y, p2.x - p2.w - r2, p2.y, rumble);
+      poly(p1.x + p1.w + r1, p1.y, p1.x + p1.w, p1.y, p2.x + p2.w, p2.y, p2.x + p2.w + r2, p2.y, rumble);
+      poly(p1.x - p1.w, p1.y, p1.x + p1.w, p1.y, p2.x + p2.w, p2.y, p2.x - p2.w, p2.y, road);
+      if(seg.light){
+        const l1 = p1.w/Math.max(32, 8*LANES), l2 = p2.w/Math.max(32, 8*LANES);
+        const lw1 = p1.w*2/LANES, lw2 = p2.w*2/LANES;
+        let lx1 = p1.x - p1.w + lw1, lx2 = p2.x - p2.w + lw2;
+        for(let lane=1; lane<LANES; lane++, lx1 += lw1, lx2 += lw2) poly(lx1 - l1/2, p1.y, lx1 + l1/2, p1.y, lx2 + l2/2, p2.y, lx2 - l2/2, p2.y, 'rgba(255,255,255,0.8)');
+      }
+      if(fog < 1){ ctx.fillStyle = `rgba(42,11,77,${(1-fog).toFixed(3)})`; ctx.fillRect(0, p2.y, W, p1.y - p2.y); }
+      maxy = p1.y;
+    }
+    // Objekte von hinten nach vorn
+    for(let n=drawN-1;n>=0;n--){
+      const seg = segs[(base.index + n) % LEN];
+      if(!seg.vis) continue;
+      const s = seg.p1.screen, sc = s.scale;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, seg.clip); ctx.clip();
+      if(seg.index % 9 === 0){                                      // Neon-Leuchtpfosten am Straßenrand
+        [-1.3, 1.3].forEach((side,k)=>{
+          const px = s.x + sc*side*roadW*W/2, ph = sc*roadW*W/2*0.55;
+          ctx.fillStyle = '#10101a'; ctx.fillRect(px - 1, s.y - ph, 2, ph);
+          ctx.fillStyle = k ? '#ff2bd6' : '#00f0ff'; ctx.beginPath(); ctx.arc(px, s.y - ph, Math.max(1.5, ph*0.07), 0, Math.PI*2); ctx.fill();
+        });
+      }
+      seg.cars.forEach(o=>{
+        const px = s.x + sc*o.c.offset*roadW*W/2;
+        if(o.kind === 'car') drawBackCar(px, s.y, sc*roadW*W/2*0.34, o.c.col);
+        else { const r = Math.max(2, sc*roadW*W/2*0.075); ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(px, s.y - r*1.6, r, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 1; ctx.stroke(); }
+      });
+      ctx.restore();
+    }
+    // eigenes Auto
+    const lean = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), bob = Math.sin(t*38)*0.9*(speed/MAXV);
+    const px = W/2 + lean*5, py = H - 16 + bob;
+    ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(px - 38, py - 2, 76, 5);
+    drawBackCar(px, py, 76, '#00f0ff', '#ff3b3b');
+    ctx.fillStyle = 'rgba(0,240,255,0.18)'; ctx.fillRect(px - 44, py + 2, 88, 3);
+    ctx.fillStyle = '#ff2bd6'; ctx.fillRect(px - 30, py - 46, 60, 3);                        // Heckspoiler
+    // Tempolinien
+    if(speed > MAXV*0.55){
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1; ctx.beginPath();
+      for(let i=0;i<14;i++){ const a = (i/14)*Math.PI*2 + t, r1 = 90 + ((t*260 + i*40) % 160), r2 = r1 + 22;
+        ctx.moveTo(W/2 + Math.cos(a)*r1*1.5, H*0.55 + Math.sin(a)*r1*0.6); ctx.lineTo(W/2 + Math.cos(a)*r2*1.5, H*0.55 + Math.sin(a)*r2*0.6); }
+      ctx.stroke();
+    }
+    ctx.font = '13px Orbitron, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#7ff8ff';
+    ctx.fillText(Math.round(speed*0.024) + ' km/h', 10, 20);
+    popups.forEach((p,i)=>{ ctx.globalAlpha = Math.min(1, p.t*2); ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center'; ctx.fillText(p.txt, W/2, H*0.45 - (0.8 - p.t)*40 - i*14); ctx.globalAlpha = 1; });
+    if(crash > 0){ ctx.fillStyle = `rgba(255,255,255,${Math.min(0.7, crash)})`; ctx.fillRect(0,0,W,H); }
   }
   function loop(ts){
     if(!lastTime) lastTime = ts;
     const dt = Math.min(0.033, (ts-lastTime)/1000); lastTime = ts;
-    if(!gamePaused){ if(!over) update(dt); draw(); }
+    if(!gamePaused){ if(!over) update(dt); else if(crash > 0) crash -= dt; render(); }
     rafId = requestAnimationFrame(loop);
   }
   function setKey(e, v){
@@ -6807,24 +6977,26 @@ function initRace(area){
   function onKeyUp(e){ setKey(e,false); }
   document.addEventListener('keydown', onKeyDown); document.addEventListener('keyup', onKeyUp);
   function pointer(e){
-    if(e.pointerType === 'mouse' && e.buttons === 0) return;
-    const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) * (W/r.width);
-    car.x = Math.max(ROAD_L + car.w/2 + 3, Math.min(ROAD_R - car.w/2 - 3, x));
+    if(e.pointerType === 'mouse' && e.buttons === 0){ keys.pl = keys.pr = false; keys.l = keys.pl || keys.bl; keys.r = keys.pr || keys.br; return; }
+    const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left)/r.width;
+    keys.pl = x < 0.5; keys.pr = x >= 0.5;
+    keys.l = keys.pl || keys.bl; keys.r = keys.pr || keys.br;
   }
-  canvas.addEventListener('pointermove', pointer); canvas.addEventListener('pointerdown', pointer);
-  const hold = (id, key)=>{
+  const pointerEnd = ()=>{ keys.pl = keys.pr = false; keys.l = !!keys.bl; keys.r = !!keys.br; };
+  canvas.addEventListener('pointerdown', pointer); canvas.addEventListener('pointermove', pointer);
+  canvas.addEventListener('pointerup', pointerEnd); canvas.addEventListener('pointerleave', pointerEnd); canvas.addEventListener('pointercancel', pointerEnd);
+  const hold = (id, flag, key)=>{
     const el = document.getElementById(id);
-    const dn = e=>{ e.preventDefault(); keys[key] = true; }, up = e=>{ e.preventDefault(); keys[key] = false; };
+    const dn = e=>{ e.preventDefault(); keys[flag] = true; keys[key] = true; }, up = e=>{ e.preventDefault(); keys[flag] = false; keys[key] = !!(key === 'l' ? keys.pl : keys.pr); };
     el.addEventListener('touchstart', dn, {passive:false}); el.addEventListener('touchend', up, {passive:false}); el.addEventListener('touchcancel', up, {passive:false});
     el.addEventListener('mousedown', dn); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
   };
-  hold('rcL','l'); hold('rcR','r');
+  hold('rcL','bl','l'); hold('rcR','br','r');
   reset();
   rafId = requestAnimationFrame(loop);
   return function stop(){
     cancelAnimationFrame(rafId);
     document.removeEventListener('keydown', onKeyDown); document.removeEventListener('keyup', onKeyUp);
-    canvas.removeEventListener('pointermove', pointer); canvas.removeEventListener('pointerdown', pointer);
   };
 }
 
@@ -7115,6 +7287,178 @@ function initTD(area){
   reset();
   rafId = requestAnimationFrame(loop);
   return function stop(){ cancelAnimationFrame(rafId); canvas.removeEventListener('click', onTap); };
+}
+
+/* =================================================================
+   COOKIE CLICKER — Kekse backen, Gebäude kaufen, goldene Kekse jagen
+================================================================= */
+function initCookie(area){
+  const BUILDINGS = [
+    { id:'cursor',  name:'Cursor',     icon:'👆', base:15,          cps:0.1 },
+    { id:'grandma', name:'Oma',        icon:'👵', base:100,         cps:1 },
+    { id:'farm',    name:'Farm',       icon:'🌾', base:1100,        cps:8 },
+    { id:'mine',    name:'Mine',       icon:'⛏️', base:12000,       cps:47 },
+    { id:'factory', name:'Fabrik',     icon:'🏭', base:130000,      cps:260 },
+    { id:'bank',    name:'Bank',       icon:'🏦', base:1.4e6,       cps:1400 },
+    { id:'temple',  name:'Tempel',     icon:'🛕', base:2e7,         cps:7800 },
+    { id:'wizard',  name:'Zauberturm', icon:'🧙', base:3.3e8,       cps:44000 },
+    { id:'lab',     name:'Labor',      icon:'🧪', base:5.1e9,       cps:260000 }
+  ];
+  const UPGRADES = [
+    { id:'click1',  name:'Verstärkter Zeigefinger', desc:'Klick-Kraft ×2',      cost:100,    show:()=>true },
+    { id:'click2',  name:'Stahlhandschuh',          desc:'Klick-Kraft ×2',      cost:1500,   show:s=>s.ups.includes('click1') },
+    { id:'click3',  name:'Goldene Hand',            desc:'Klick-Kraft ×3',      cost:60000,  show:s=>s.ups.includes('click2') },
+    { id:'cursor1', name:'Doppel-Cursor',           desc:'Cursor ×2',           cost:200,    show:s=>s.owned.cursor >= 1 },
+    { id:'grandma1',name:'Geheimrezept',            desc:'Omas ×2',             cost:1000,   show:s=>s.owned.grandma >= 1 },
+    { id:'farm1',   name:'Kekspflanzen-Dünger',     desc:'Farmen ×2',           cost:11000,  show:s=>s.owned.farm >= 1 },
+    { id:'mine1',   name:'Presslufthammer',         desc:'Minen ×2',            cost:120000, show:s=>s.owned.mine >= 1 },
+    { id:'factory1',name:'Fließband',               desc:'Fabriken ×2',         cost:1.3e6,  show:s=>s.owned.factory >= 1 },
+    { id:'bank1',   name:'Keks-Zinsen',             desc:'Banken ×2',           cost:1.4e7,  show:s=>s.owned.bank >= 1 },
+    { id:'temple1', name:'Opfergaben',              desc:'Tempel ×2',           cost:2e8,    show:s=>s.owned.temple >= 1 },
+    { id:'wizard1', name:'Keks-Zauber',             desc:'Zaubertürme ×2',      cost:3.3e9,  show:s=>s.owned.wizard >= 1 },
+    { id:'lab1',    name:'Keks-Gentechnik',         desc:'Labore ×2',           cost:5.1e10, show:s=>s.owned.lab >= 1 },
+    { id:'global1', name:'Goldener Segen',          desc:'Alles +25 %',         cost:5e5,    show:s=>s.total >= 1e5 },
+    { id:'global2', name:'Keks-Kosmos',             desc:'Alles +50 %',         cost:5e7,    show:s=>s.ups.includes('global1') }
+  ];
+  const fmt = n=>{
+    if(!isFinite(n)) return '∞';
+    if(n < 1000) return n < 10 ? n.toFixed(1).replace('.0','') : Math.floor(n).toString();
+    const u = ['K','M','Mrd','Bio','Brd','Trill'];
+    let i = -1; while(n >= 1000 && i < u.length-1){ n /= 1000; i++; }
+    return n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0) + ' ' + u[i];
+  };
+  area.innerHTML = `
+    <div class="ck-top">
+      <div class="ck-count"><span id="ckCookies">0</span> Kekse</div>
+      <div class="ck-cps" id="ckCps">0 pro Sekunde</div>
+    </div>
+    <div class="ck-grid">
+      <div class="ck-left">
+        <div class="ck-cookie-wrap" id="ckWrap">
+          <button class="ck-cookie" id="ckCookie" aria-label="Keks"><svg viewBox="0 0 200 200" width="100%" height="100%">
+            <defs><radialGradient id="ckG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e6a85c"/><stop offset="1" stop-color="#a8651f"/></radialGradient></defs>
+            <circle cx="100" cy="100" r="92" fill="url(#ckG)" stroke="#7a4512" stroke-width="5"/>
+            <g fill="#4a2a10"><ellipse cx="68" cy="70" rx="13" ry="9"/><ellipse cx="128" cy="58" rx="11" ry="8"/><ellipse cx="150" cy="105" rx="13" ry="9"/><ellipse cx="96" cy="112" rx="14" ry="10"/><ellipse cx="58" cy="132" rx="11" ry="8"/><ellipse cx="124" cy="150" rx="13" ry="9"/><ellipse cx="86" cy="45" rx="8" ry="6"/><ellipse cx="160" cy="146" rx="8" ry="6"/></g></svg></button>
+          <div class="ck-golden" id="ckGolden" style="display:none;">🍪</div>
+        </div>
+        <div class="ck-info" id="ckInfo">Klick-Kraft: 1</div>
+        <div class="td-bar">
+          <button class="td-btn on" data-q="1">×1</button><button class="td-btn" data-q="10">×10</button><button class="td-btn" data-q="100">×100</button>
+          <button class="td-btn" id="ckReset">↺ Neu starten</button>
+        </div>
+      </div>
+      <div class="ck-right">
+        <div class="ck-h">⬆ Verbesserungen</div><div class="ck-ups" id="ckUps"></div>
+        <div class="ck-h">🏠 Gebäude</div><div class="ck-shop" id="ckShop"></div>
+      </div>
+    </div>
+    <div class="hint">Klicke auf den Keks! Gebäude backen automatisch weiter — auch wenn du das Fenster schließt (halbe Leistung, bis 2 Stunden). Goldene Kekse bringen Boni!</div>
+  `;
+  const P = getProfile();
+  const fresh = ()=>({ cookies:0, total:0, clicks:0, owned:Object.fromEntries(BUILDINGS.map(b=>[b.id,0])), ups:[], frenzyUntil:0, clickFrenzyUntil:0, last:Date.now() });
+  let S = Object.assign(fresh(), P.extra.cookie || {});
+  S.owned = Object.assign(fresh().owned, S.owned || {});
+  let qty = 1, tick, saveT, goldenT, resetArm = 0;
+
+  const upOwned = id=>S.ups.includes(id);
+  const bMul = id=>(upOwned(id+'1') ? 2 : 1) * (upOwned('global1') ? 1.25 : 1) * (upOwned('global2') ? 1.5 : 1);
+  const frenzy = ()=>Date.now() < S.frenzyUntil ? 7 : 1;
+  const cps = ()=>BUILDINGS.reduce((s,b)=>s + S.owned[b.id]*b.cps*bMul(b.id), 0) * frenzy();
+  const clickGain = ()=>{
+    let m = 1; if(upOwned('click1')) m *= 2; if(upOwned('click2')) m *= 2; if(upOwned('click3')) m *= 3;
+    if(upOwned('cursor1')) m *= 1.5;
+    const base = m * (1 + cps()*0.02);
+    return base * (Date.now() < S.clickFrenzyUntil ? 777 : 1);
+  };
+  const costOf = (b, n)=>{ let c = 0; for(let i=0;i<n;i++) c += Math.ceil(b.base*Math.pow(1.15, S.owned[b.id] + i)); return c; };
+
+  const $ = id=>document.getElementById(id);
+  function render(){
+    $('ckCookies').textContent = fmt(S.cookies);
+    $('ckCps').textContent = fmt(cps()) + ' pro Sekunde' + (frenzy() > 1 ? ' 🔥 Raserei ×7' : '') + (Date.now() < S.clickFrenzyUntil ? ' 👆 Klick-Raserei ×777' : '');
+    $('ckInfo').textContent = 'Klick-Kraft: ' + fmt(clickGain()) + ' · gebacken insgesamt: ' + fmt(S.total) + ' · Klicks: ' + S.clicks;
+    $('ckShop').innerHTML = BUILDINGS.map(b=>{
+      const c = costOf(b, qty), can = S.cookies >= c;
+      return `<button class="ck-row ${can ? '' : 'off'}" data-b="${b.id}"><span class="ck-ic">${b.icon}</span><span class="ck-nm"><b>${b.name}</b><small>${fmt(b.cps*bMul(b.id))} /s je Stück</small></span><span class="ck-n">${S.owned[b.id]}</span><span class="ck-c">${fmt(c)}</span></button>`;
+    }).join('');
+    const avail = UPGRADES.filter(u=>!upOwned(u.id) && u.show(S));
+    $('ckUps').innerHTML = avail.length ? avail.map(u=>`<button class="ck-up ${S.cookies >= u.cost ? '' : 'off'}" data-u="${u.id}" title="${u.desc}"><b>${u.name}</b><small>${u.desc}</small><span class="ck-c">${fmt(u.cost)}</span></button>`).join('') : '<div class="dash-empty">Noch keine Verbesserung verfügbar.</div>';
+    $('ckShop').querySelectorAll('[data-b]').forEach(el=>{ el.onclick = ()=>buy(el.dataset.b); });
+    $('ckUps').querySelectorAll('[data-u]').forEach(el=>{ el.onclick = ()=>buyUp(el.dataset.u); });
+  }
+  function buy(id){
+    const b = BUILDINGS.find(x=>x.id === id), c = costOf(b, qty);
+    if(S.cookies < c) return;
+    S.cookies -= c; S.owned[id] += qty; render();
+  }
+  function buyUp(id){
+    const u = UPGRADES.find(x=>x.id === id);
+    if(S.cookies < u.cost || upOwned(id)) return;
+    S.cookies -= u.cost; S.ups.push(id); render();
+  }
+  function pop(txt, x, y){
+    const el = document.createElement('span');
+    el.className = 'ck-pop'; el.textContent = txt; el.style.left = x + 'px'; el.style.top = y + 'px';
+    $('ckWrap').appendChild(el); setTimeout(()=>el.remove(), 900);
+  }
+  $('ckCookie').addEventListener('click', e=>{
+    const g = clickGain(); S.cookies += g; S.total += g; S.clicks++;
+    const r = $('ckWrap').getBoundingClientRect();
+    pop('+' + fmt(g), (e.clientX || r.left + r.width/2) - r.left, (e.clientY || r.top + r.height/2) - r.top);
+    $('ckCookie').classList.remove('hit'); void $('ckCookie').offsetWidth; $('ckCookie').classList.add('hit');
+  });
+  area.querySelectorAll('[data-q]').forEach(b=>{ b.onclick = ()=>{ qty = +b.dataset.q; area.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on', x === b)); render(); }; });
+  $('ckReset').onclick = ()=>{
+    if(Date.now() > resetArm){ resetArm = Date.now() + 3500; $('ckReset').textContent = '⚠️ Wirklich löschen?'; setTimeout(()=>{ $('ckReset').textContent = '↺ Neu starten'; }, 3500); return; }
+    S = fresh(); resetArm = 0; $('ckReset').textContent = '↺ Neu starten'; save(); render();
+  };
+
+  // Goldene Kekse
+  function scheduleGolden(){
+    goldenT = setTimeout(()=>{
+      const g = $('ckGolden');
+      if(!g) return;
+      g.style.left = (8 + Math.random()*76) + '%'; g.style.top = (8 + Math.random()*70) + '%'; g.style.display = '';
+      const hide = setTimeout(()=>{ g.style.display = 'none'; scheduleGolden(); }, 9000);
+      g.onclick = ()=>{
+        clearTimeout(hide); g.style.display = 'none';
+        const r = Math.random();
+        if(r < 0.45){ const gain = Math.min(cps()*900, S.cookies*0.15) + 13; S.cookies += gain; S.total += gain; toast({ icon:'🍪', title:'Goldener Keks', text:'Glückstreffer: +' + fmt(gain) + ' Kekse!' }); }
+        else if(r < 0.85){ S.frenzyUntil = Date.now() + 25000; toast({ icon:'🔥', title:'Goldener Keks', text:'Raserei: Produktion ×7 für 25 Sekunden!' }); }
+        else { S.clickFrenzyUntil = Date.now() + 8000; toast({ icon:'👆', title:'Goldener Keks', text:'Klick-Raserei: Klicks ×777 für 8 Sekunden!' }); }
+        scheduleGolden(); render();
+      };
+    }, 40000 + Math.random()*50000);
+  }
+
+  function save(){
+    S.last = Date.now();
+    const Pn = getProfile();
+    Pn.extra.cookie = JSON.parse(JSON.stringify(S));
+    maybeUpdateHighscore('cookie', Math.floor(S.total));
+    Profile.event('cookieTotal', Math.floor(S.total));
+    saveProfile();
+  }
+
+  // Fortschritt seit dem letzten Besuch (halbe Leistung, höchstens 2 Stunden)
+  const away = Math.min(2*3600, Math.max(0, (Date.now() - (S.last || Date.now()))/1000));
+  if(away > 60 && cps() > 0){
+    const gain = cps()/frenzy() * away * 0.5; S.cookies += gain; S.total += gain;
+    toast({ icon:'🍪', title:'Willkommen zurück', text:'Während du weg warst, wurden ' + fmt(gain) + ' Kekse gebacken.' });
+  }
+  S.last = Date.now();
+  render();
+  let acc = 0;
+  tick = setInterval(()=>{
+    if(gamePaused) return;
+    const g = cps()*0.1; S.cookies += g; S.total += g;
+    acc++;
+    $('ckCookies').textContent = fmt(S.cookies);
+    if(acc % 5 === 0){ render(); }
+  }, 100);
+  saveT = setInterval(save, 5000);
+  scheduleGolden();
+  return function stop(){ clearInterval(tick); clearInterval(saveT); clearTimeout(goldenT); save(); };
 }
 
 /* =================================================================
@@ -7581,6 +7925,7 @@ const GAMES = [
   { key:'shoot',  name:'Space Shooter',   icon:'🚀', isNew:true },
   { key:'race',   name:'Neon Racer',      icon:'🏎️', isNew:true },
   { key:'td',     name:'Tower Defense',   icon:'🛡️', isNew:true },
+  { key:'cookie', name:'Cookie Clicker',  icon:'🍪', isNew:true },
   { key:'spooky', name:'Spooky Skeleton', icon:'💀', isNew:true }
 ];
 const GAME_BY_KEY = Object.fromEntries(GAMES.map(g=>[g.key, g]));
@@ -7615,6 +7960,8 @@ const ACHIEVEMENTS = [
   { id:'boss',        icon:'👾', name:'Bossbezwinger',            desc:'Besiege den ersten Boss im Space Shooter.',    xp:120, test:P=>(P.extra.shootWave||0) >= 6 },
   { id:'racer',      icon:'🏎️', name:'Rennfahrer',               desc:'Erreiche 1000 Punkte im Neon Racer.',          xp:100, test:P=>(P.best.race||0) >= 1000 },
   { id:'td_10',      icon:'🛡️', name:'Verteidiger',              desc:'Überstehe 10 Wellen im Tower Defense.',        xp:120, test:P=>(P.extra.tdWave||0) >= 10 },
+  { id:'cookie_100k', icon:'🍪', name:'Keksbäcker',               desc:'Backe insgesamt 100.000 Kekse im Cookie Clicker.', xp:80, test:P=>(P.extra.cookieTotal||0) >= 100000 },
+  { id:'cookie_1m',   icon:'👨‍🍳', name:'Keksmillionär',            desc:'Backe insgesamt 1 Million Kekse.',            xp:200, test:P=>(P.extra.cookieTotal||0) >= 1000000 },
   { id:'styled',      icon:'🎨', name:'Stilbewusst',              desc:'Ändere Design, Hintergrund oder Profilbild.',  xp:25,  test:P=>!!P.extra.styled },
   { id:'collector',   icon:'⭐', name:'Sammler',                  desc:'Markiere 3 Spiele als Favorit.',               xp:25,  test:P=>P.fav.length >= 3 },
   { id:'level_5',     icon:'⬆️', name:'Aufsteiger',               desc:'Erreiche Profil-Level 5.',                     xp:100, test:P=>profileLevel(P.xp) >= 5 }
@@ -7907,13 +8254,15 @@ function renderProfile(){
     document.getElementById('avUploadBtn').onclick = ()=>document.getElementById('avFile').click();
     document.getElementById('bgFile').onchange = async e=>{
       const f = e.target.files[0]; if(!f) return;
-      try{ P.bgImg = await processImage(f, 1280, 720, 0.6, false); P.bg = 'custom'; styled(); }
-      catch(err){ toast({ icon:'⚠️', title:'Bild nicht möglich', text:String(err.message || err) }); }
+      e.target.value = '';
+      const url = await openCropper(f, 16/9, 1280, 720, false);
+      if(url){ P.bgImg = url; P.bg = 'custom'; styled(); }
     };
     document.getElementById('avFile').onchange = async e=>{
       const f = e.target.files[0]; if(!f) return;
-      try{ P.avatarImg = await processImage(f, 128, 128, 0.8, true); styled(); }
-      catch(err){ toast({ icon:'⚠️', title:'Bild nicht möglich', text:String(err.message || err) }); }
+      e.target.value = '';
+      const url = await openCropper(f, 1, 160, 160, true);
+      if(url){ P.avatarImg = url; styled(); }
     };
     document.getElementById('designReset').onclick = ()=>{ P.theme = 'cyber'; P.bg = 'none'; P.bgImg = null; P.avatar = '🥷'; P.avatarImg = null; styled(true); };
   }
@@ -7986,7 +8335,7 @@ const GAME_TAGS = {
   merge:'puzzle früchte 2048 schieben', drop:'puzzle physik früchte suika', war:'strategie kampf armee burg',
   pong:'arcade klassiker tischtennis', mine:'puzzle denken minen', plat:'action jump run hüpfen',
   shoot:'arcade action weltraum schiff', race:'rennen auto action', td:'strategie türme verteidigung',
-  spooky:'action plattform unity skelett halloween'
+  spooky:'action plattform unity skelett halloween', cookie:'idle clicker kekse backen'
 };
 const normText = s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function filterGames(){
@@ -8090,10 +8439,11 @@ document.addEventListener('keydown', e=>{
   if(document.body.classList.contains('game-fs')){ exitGameFs(); return; }
   if(mobileMenu.classList.contains('open')){ closeMobileMenu(); return; }
   if(document.getElementById('authGate').classList.contains('active')) return;
-  for(const id of ['rankModal','profileModal','chatModal','calcModal','playModal','gameMenuModal']){
+  for(const id of ['cropModal','rankModal','profileModal','chatModal','calcModal','playModal','gameMenuModal']){
     const el = document.getElementById(id);
     if(el && el.classList.contains('active')){
       e.preventDefault();
+      if(id === 'cropModal'){ document.getElementById('cropCancel').click(); return; }
       if(id === 'playModal') stopCurrentGame();
       closeModal(id);
       return;
@@ -8148,6 +8498,85 @@ document.addEventListener('fullscreenchange', ()=>{
   if(!document.fullscreenElement && document.body.classList.contains('game-fs')){ document.body.classList.remove('game-fs'); updateFsBtn(); }
   setTimeout(fitStages, 60);
 });
+
+/* =================================================================
+   BILD-ZUSCHNEIDEN (Profilbild und Hintergrund)
+================================================================= */
+function openCropper(file, aspect, outW, outH, round){
+  return new Promise((resolve)=>{
+    const modal = document.getElementById('cropModal');
+    const canvas = document.getElementById('cropCanvas'), ctx = canvas.getContext('2d');
+    const zoomEl = document.getElementById('cropZoom');
+    document.getElementById('cropTitle').textContent = round ? 'Profilbild zuschneiden' : 'Hintergrund zuschneiden';
+    const dw = Math.min(round ? 300 : 400, Math.floor(window.innerWidth*0.8)), dh = Math.round(dw/aspect);
+    canvas.width = dw; canvas.height = dh;
+    const img = new Image();
+    let minScale = 1, scale = 1, cx = 0, cy = 0;               // cx, cy: Bildmitte im Ausschnitt
+    const ptrs = new Map();
+    let pinch0 = 0, zoom0 = 1;
+    function clamp(){
+      const iw = img.width*scale, ih = img.height*scale;
+      cx = Math.min(iw/2, Math.max(dw - iw/2, cx));
+      cy = Math.min(ih/2, Math.max(dh - ih/2, cy));
+    }
+    function setZoom(z){
+      z = Math.max(1, Math.min(4, z));
+      const old = scale; scale = minScale*z;
+      cx = dw/2 + (cx - dw/2)*(scale/old); cy = dh/2 + (cy - dh/2)*(scale/old);
+      zoomEl.value = Math.round(z*100); clamp(); draw();
+    }
+    function draw(){
+      ctx.fillStyle = '#05020c'; ctx.fillRect(0,0,dw,dh);
+      const iw = img.width*scale, ih = img.height*scale;
+      ctx.drawImage(img, cx - iw/2, cy - ih/2, iw, ih);
+      if(round){                                                // außerhalb des Kreises abdunkeln
+        ctx.save(); ctx.fillStyle = 'rgba(5,2,12,0.62)'; ctx.beginPath();
+        ctx.rect(0,0,dw,dh); ctx.arc(dw/2, dh/2, Math.min(dw,dh)/2 - 2, 0, Math.PI*2, true); ctx.fill('evenodd'); ctx.restore();
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(dw/2, dh/2, Math.min(dw,dh)/2 - 2, 0, Math.PI*2); ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1;
+        for(let i=1;i<3;i++){ ctx.beginPath(); ctx.moveTo(dw*i/3,0); ctx.lineTo(dw*i/3,dh); ctx.moveTo(0,dh*i/3); ctx.lineTo(dw,dh*i/3); ctx.stroke(); }
+      }
+    }
+    function done(result){
+      modal.classList.remove('active');
+      canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = canvas.onpointercancel = canvas.onwheel = null;
+      zoomEl.oninput = null;
+      resolve(result);
+    }
+    img.onload = ()=>{
+      minScale = Math.max(dw/img.width, dh/img.height); scale = minScale; cx = dw/2; cy = dh/2;
+      zoomEl.value = 100; clamp(); draw();
+      modal.classList.add('active');
+    };
+    img.onerror = ()=>{ toast({ icon:'⚠️', title:'Bild nicht möglich', text:'Das ist keine gültige Bilddatei.' }); resolve(null); };
+    const fr = new FileReader();
+    fr.onload = ()=>{ img.src = fr.result; };
+    fr.onerror = ()=>resolve(null);
+    fr.readAsDataURL(file);
+
+    canvas.onpointerdown = e=>{ canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY }); if(ptrs.size === 2){ const [a,b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x-b.x, a.y-b.y); zoom0 = scale/minScale; } };
+    canvas.onpointermove = e=>{
+      if(!ptrs.has(e.pointerId)) return;
+      const prev = ptrs.get(e.pointerId);
+      ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+      if(ptrs.size === 2){ const [a,b] = [...ptrs.values()]; setZoom(zoom0 * Math.hypot(a.x-b.x, a.y-b.y)/Math.max(1,pinch0)); }
+      else { const r = canvas.getBoundingClientRect(); cx += (e.clientX - prev.x)*(dw/r.width); cy += (e.clientY - prev.y)*(dh/r.height); clamp(); draw(); }
+    };
+    canvas.onpointerup = canvas.onpointercancel = e=>{ ptrs.delete(e.pointerId); };
+    canvas.onwheel = e=>{ e.preventDefault(); setZoom(scale/minScale*(e.deltaY < 0 ? 1.1 : 0.9)); };
+    zoomEl.oninput = ()=>setZoom(zoomEl.value/100);
+    document.getElementById('cropCancel').onclick = ()=>done(null);
+    document.getElementById('cropOk').onclick = ()=>{
+      const k = outW/dw, out = document.createElement('canvas');
+      out.width = outW; out.height = outH;
+      const octx = out.getContext('2d'), iw = img.width*scale*k, ih = img.height*scale*k;
+      octx.drawImage(img, cx*k - iw/2, cy*k - ih/2, iw, ih);
+      done(out.toDataURL('image/jpeg', round ? 0.85 : 0.72));
+    };
+  });
+}
+
 
 initAuth();
 </script>
